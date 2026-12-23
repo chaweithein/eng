@@ -132,10 +132,10 @@ main{position:relative;z-index:2;max-width:1060px;margin:14px auto 120px;padding
 
 /* ---------- LEARN ---------- */
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 18px}
-.rule{border-radius:22px;padding:12px 18px;color:#fff;text-align:left;font-family:var(--font-head);font-size:22px;font-weight:500;line-height:1.25;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.rule{overflow:visible;border-radius:22px;padding:12px 18px;color:#fff;text-align:left;font-family:var(--font-head);font-size:22px;font-weight:500;line-height:1.25;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
 .rule:hover{transform:translateY(-3px) rotate(-.6deg)}.rule:active{transform:translateY(4px);box-shadow:none}
 .rule.s{background:var(--c-s)}.rule.es{background:var(--c-es)}
-.rule b{font-size:32px;display:block;line-height:1}.rule small{display:block;font-family:var(--font-body);font-size:16px;opacity:.95;margin-top:2px}
+.rule b{font-size:28px;display:block;line-height:1.1;white-space:normal}.rule small{display:block;font-family:var(--font-body);font-size:16px;opacity:.95;margin-top:2px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .lcard{position:relative;background:#fff;border-radius:26px;border:5px solid var(--c-s);box-shadow:var(--shadow);padding:14px 10px 16px;text-align:center;cursor:pointer;user-select:none;transition:transform .2s;--sz:84px}
 .lcard.es{border-color:var(--c-es)}.lcard:hover{transform:translateY(-6px) rotate(-1deg)}
@@ -189,7 +189,7 @@ main{position:relative;z-index:2;max-width:1060px;margin:14px auto 120px;padding
 .ear:active{transform:translateY(6px);box-shadow:0 2px 0 #d97a1a}
 .heard{font-family:var(--font-head);font-size:40px;font-weight:600;min-height:52px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.opt{background:#fff;border:5px solid #d9d0f5;border-radius:26px;padding:12px 6px;box-shadow:var(--shadow);--sz:70px;transition:transform .15s;min-height:170px;display:flex;align-items:center;justify-content:center}
+.opt{background:#fff;border:5px solid #d9d0f5;border-radius:26px;padding:12px 6px;box-shadow:var(--shadow);--sz:84px;transition:transform .15s;min-height:170px;display:flex;align-items:center;justify-content:center}
 .opt:hover{transform:translateY(-5px)}.opt.right{border-color:var(--green);background:#e9ffef;animation:bump .6s}.opt.wrong{border-color:var(--red);background:#fff0f0;animation:shake .5s;opacity:.6}
 
 /* ---------- MATCH ---------- */
@@ -303,6 +303,25 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
 @keyframes rise{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-110px) scale(1.4);opacity:0}}
 @keyframes fade{from{opacity:0}}
 
+.kw{text-align:center}
+.hl{display:inline-block;color:#fff;background:var(--c-s);border-radius:10px;padding:0 8px}.hl.b{background:var(--c-es)}
+.blank{display:inline-block;min-width:110px;border-bottom:6px dashed var(--purple);vertical-align:bottom;margin:0 4px}
+.who{display:inline-block;background:var(--purple);color:#fff;border-radius:999px;font-family:var(--font-head);font-size:24px;padding:0 16px;margin-top:4px}
+.crossed{position:relative;display:inline-block;opacity:.95}.crossed .xmark{position:absolute;inset:0;display:grid;place-items:center;font-size:70px;color:var(--red);text-shadow:0 0 0 #fff,0 3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff;font-weight:900}
+.crossed .group{opacity:.55}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:8px}
+.topic{position:relative;background:linear-gradient(160deg,var(--tc),color-mix(in srgb,var(--tc) 70%,#000));color:#fff;border-radius:30px;padding:16px 14px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.2),0 14px 26px rgba(0,0,0,.12);transition:transform .2s;--sz:62px}
+.topic:hover{transform:translateY(-6px) rotate(-1deg)}.topic:active{transform:translateY(4px)}
+.topic .no{position:absolute;top:-10px;left:-6px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--tc);font-family:var(--font-head);font-size:28px;font-weight:700;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.topic .pv{background:rgba(255,255,255,.9);border-radius:22px;padding:8px;min-height:88px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.topic h3{font-size:30px;line-height:1.1}.topic .ex{font-family:var(--font-body);font-size:17px;opacity:.95;margin-top:4px}
+.slots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}
+.sw{min-width:80px;min-height:64px;border-bottom:6px dashed #cdbff5;font-family:var(--font-head);font-size:40px;font-weight:600;text-align:center;padding:0 10px}
+.sw.on{border-bottom-color:var(--green);color:var(--green);animation:popin .35s cubic-bezier(.3,1.8,.5,1)}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.chip{font-family:var(--font-head);font-size:38px;font-weight:600;padding:8px 24px;border-radius:22px;background:#fff;border:5px solid var(--purple);box-shadow:0 7px 0 #7a4fd6;transition:transform .1s}
+.chip:hover{transform:translateY(-3px)}.chip:active{transform:translateY(5px);box-shadow:0 2px 0 #7a4fd6}
+@media (max-width:820px){.topics{grid-template-columns:1fr}}
 /* ---------- Responsive ---------- */
 @media (max-width:820px){
   body{font-size:18px}.cards{grid-template-columns:repeat(2,1fr)}.machine-wrap{grid-template-columns:1fr}.slot{min-height:170px}
@@ -365,6 +384,7 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
 
 <!-- Teacher toolbar -->
 <div class="tools" role="toolbar" aria-label="Teacher tools">
+  <button class="tool" id="tHome">🏠 <span class="lab">Topics</span></button>
   <button class="tool" id="tTeams">👥 <span class="lab">Teams</span></button>
   <button class="tool" id="tWheel">🎡 <span class="lab">Spin the Wheel</span></button>
   <button class="tool" id="tPrint">🖨️ <span class="lab">Worksheets</span></button>
@@ -377,8 +397,8 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
 <main>
 <!-- ================= GRAMMAR ================= -->
 <div id="mod-grammar">
-  <div class="progress"><div class="steps" id="steps"><div class="fill" id="fill"></div></div></div>
-  <div style="height:14px"></div>
+  <div id="grammarHome"></div>
+  <div id="gprogress" hidden><div class="progress"><div class="steps" id="steps"><div class="fill" id="fill"></div></div></div><div style="height:14px"></div></div>
 
   <section class="stage active" id="stage-learn"><div class="panel">
     <div class="title-row"><span class="badge">Grammar</span><h2>One &amp; Many</h2><button class="speak" data-say="One and many. Singular and plurals." aria-label="Read aloud">🔊</button></div>
@@ -445,6 +465,8 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
     <div class="btnrow" id="moveBtns"></div>
   </div></section>
 
+  <section class="stage" id="stage-t"></section>
+
   <section class="stage" id="stage-reward"><div class="panel reward">
     <button class="mascot" id="mascotReward" aria-label="Ollie the owl"></button>
     <h2>Hooray! 🎉</h2><div class="msg" id="rewardMsg"></div>
@@ -456,6 +478,7 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
       <button class="bigbtn" id="again">🔁 Play Again</button>
       <button class="bigbtn alt" id="rewardBook">🏅 Sticker Book</button>
       <button class="bigbtn pink" id="rewardCert">🎓 Certificate</button>
+      <button class="bigbtn" id="rewardHome" style="background:var(--purple);box-shadow:0 8px 0 #7a4fd6">🏠 More Topics</button>
     </div>
   </div></section>
 </div>
@@ -568,10 +591,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const LS={get(k,d){try{const v=localStorage.getItem('wise1_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wise1_'+k,JSON.stringify(v))}catch(e){}}};
 const settings=Object.assign({rate:.8,rounds:6,timer:false,big:false,words:LESSON.words.map(w=>w.art)},LS.get('settings',{}));
 const saveSettings=()=>LS.set('settings',settings);
+let T=null,curSteps;
 const state={step:0,mod:'grammar',stars:0,gStars:0,muted:false,awarded:{},teams:null,active:0};
 const STEPS=[{id:'learn',icon:'💡',name:'Learn'},{id:'sort',icon:'🧺',name:'Sort'},{id:'play',icon:'✨',name:'Machine'},{id:'listen',icon:'👂',name:'Listen'},{id:'match',icon:'🃏',name:'Match'},{id:'fix',icon:'🔎',name:'Spot'},{id:'move',icon:'🕺',name:'Move'},{id:'reward',icon:'🏆',name:'Reward'}];
 const N=()=>settings.rounds;
-const maxG=()=>N()*4+4+1;          // sort+machine+listen+spot rounds, 4 match pairs, 1 move
+const maxG=()=>T?T.max():N()*4+4+1;          // sort+machine+listen+spot rounds, 4 match pairs, 1 move
 const active=()=>{const w=LESSON.words.filter(w=>settings.words.includes(w.art));return w.length>=4?w:LESSON.words};
 function pickWords(n){let p=[];while(p.length<n)p.push(...shuffle(active()));return p.slice(0,n)}
 const wordOf=(w,many)=>many?w.many:w.one;
@@ -746,16 +770,18 @@ function setModule(m){state.mod=m;clearTimer();
   if(m==='dictionary')buildDict();
   if(m==='literature')showShelf();
   scrollTo({top:0,behavior:'smooth'});SFX.pop()}
-$$('.tab').forEach(t=>t.onclick=()=>setModule(t.dataset.mod));
-function buildSteps(){const s=$('#steps');s.style.setProperty('--n',STEPS.length);
-  s.insertAdjacentHTML('beforeend',STEPS.map((x,i)=>`<button class="step" data-step="${i}" aria-label="${x.name}"><i>${x.icon}</i>${x.name}</button>`).join(''));
+$$('.tab').forEach(t=>t.onclick=()=>{const was=state.mod;setModule(t.dataset.mod);if(t.dataset.mod==='grammar'&&was==='grammar')showHome()});
+function buildSteps(steps=STEPS){const s=$('#steps');s.style.setProperty('--n',steps.length);$$('.step',s).forEach(x=>x.remove());
+  s.insertAdjacentHTML('beforeend',steps.map((x,i)=>`<button class="step" data-step="${i}" aria-label="${x.name}"><i>${x.icon}</i>${x.name}</button>`).join(''));
   $$('.step').forEach(b=>b.onclick=()=>go(+b.dataset.step))}
 const INIT={sort:()=>startSort(),play:()=>startPlay(),listen:()=>startListen(),match:()=>startMatch(),fix:()=>startFix(),move:()=>startMove(),reward:()=>showReward()};
 function go(i){if(state.mod!=='grammar')setModule('grammar');clearTimer();state.step=i;
-  $$('#mod-grammar .stage').forEach((s,k)=>s.classList.toggle('active',k===i));
+  const st=curSteps[i],sid=st.id==='reward'?'stage-reward':(T?'stage-t':'stage-'+st.id);
+  $('#grammarHome').hidden=true;$('#gprogress').hidden=false;
+  $$('#mod-grammar .stage').forEach(x=>x.classList.toggle('active',x.id===sid));
   $$('.step').forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.toggle('current',k===i)});
-  $('#fill').style.width=(i/(STEPS.length-1))*(100-100/STEPS.length)+'%';
-  scrollTo({top:0,behavior:'smooth'});const f=INIT[STEPS[i].id];if(f)f();SFX.pop()}
+  $('#fill').style.width=(i/(curSteps.length-1))*(100-100/curSteps.length)+'%';
+  scrollTo({top:0,behavior:'smooth'});const f=(T?TINIT:INIT)[st.id];if(f)f();SFX.pop()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);const s=e.target.closest('[data-say]');if(s){SFX.tap();say(s.dataset.say)}});
 const showNext=(sel)=>{const b=$(sel);b.hidden=false;b.classList.remove('hidden')};
 
@@ -916,7 +942,8 @@ function showReward(){const got=state.gStars,max=maxG(),pct=Math.min(1,got/max);
   SFX.fanfare();[0,400,900,1500].forEach(t=>setTimeout(()=>confetti(110,innerWidth*(.2+Math.random()*.6),innerHeight*.3),t));
   setTimeout(()=>say(said),600);$('#rewardSpeak').onclick=()=>{SFX.tap();say(said)}}
 function resetGame(){state.stars=0;state.gStars=0;state.awarded={};if(state.teams){state.teams.forEach(t=>t.stars=0);state.active=0}bumpStars();renderTeams();$('#rewardSticker').innerHTML=''}
-$('#again').onclick=()=>{resetGame();buildLearn();go(0)};
+$('#again').onclick=()=>enterTopic(T?T.id:'plural');
+$('#rewardHome').onclick=showHome;$('#tHome').onclick=()=>{if(state.mod!=='grammar')setModule('grammar');showHome()};
 $('#rewardBook').onclick=stickerBook;$('#rewardCert').onclick=certModal;
 
 /* =====================================================================
@@ -960,13 +987,269 @@ function openStory(id){const s=STORIES.find(x=>x.id===id);let p=0;$('#litShelf')
   draw()}
 
 /* =====================================================================
+   MORE GRAMMAR TOPICS  –  shared engine (add a topic = add one object)
+   Steps: Learn · Pick · Sort · Listen · Build · Move · Reward
+   ===================================================================== */
+const TSTEPS=[{id:'learn',icon:'💡',name:'Learn'},{id:'quiz',icon:'✨',name:'Pick'},{id:'sort',icon:'🧺',name:'Sort'},{id:'listen',icon:'👂',name:'Listen'},{id:'build',icon:'🧩',name:'Build'},{id:'move',icon:'🕺',name:'Move'},{id:'reward',icon:'🏆',name:'Reward'}];
+const an=w=>/^[aeiou]/i.test(w)?'an':'a';
+const nameOf=w=>`${an(w.one)} ${w.one}`;
+const hl=(t,c='')=>`<span class="hl ${c}">${t}</span>`;
+const blank='<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>';
+const TS=()=>$('#stage-t');
+const cycle=(arr,n)=>{let p=[];while(p.length<n)p.push(...shuffle(arr));return p.slice(0,n)};
+const crossed=h=>`<div class="crossed">${h}<span class="xmark">✖</span></div>`;
+
+/* ---- kids (cartoon people for the Simple Present topic) ---- */
+const KIDS={pam:{hair:'#7a4a1e',shirt:'#ff6fae',girl:1},anna:{hair:'#ffcf4a',shirt:'#9b6bff',girl:1},ben:{hair:'#3b2f63',shirt:'#3fa3ff'},sam:{hair:'#e8702a',shirt:'#34c77b'}};
+const PROPS={
+  cook:`<path d="M34 24 Q28 6 42 8 Q50 -1 58 8 Q72 6 66 24Z" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="35" y="21" width="30" height="6" rx="2" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="28" y="76" width="44" height="20" rx="5" fill="#8a8fa8"/><rect x="22" y="79" width="8" height="5" rx="2" fill="#6b708c"/><rect x="70" y="79" width="8" height="5" rx="2" fill="#6b708c"/><path d="M40 70 Q36 62 42 57M54 70 Q50 62 56 57" stroke="#fff" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round"/>`,
+  play:`<circle cx="76" cy="80" r="14" fill="#ff5a5f" stroke="#fff" stroke-width="3"/><path d="M63 78 Q76 69 89 78M63 84 Q76 93 89 84" stroke="#fff" stroke-width="3" fill="none"/><path d="M8 70 l8 4M8 80 l10 0M10 90 l8 -4" stroke="#b9b2d0" stroke-width="3" stroke-linecap="round"/>`,
+  read:`<path d="M22 74 L50 80 L78 74 L78 96 L50 102 L22 96Z" fill="#fff" stroke="#3fa3ff" stroke-width="3" stroke-linejoin="round"/><path d="M50 80 V102" stroke="#3fa3ff" stroke-width="3"/><path d="M28 81 L44 84M28 87 L44 90M56 84 L72 81M56 90 L72 87" stroke="#bbb" stroke-width="2"/>`,
+  sing:`<text x="70" y="30" font-size="24" fill="#ff6fae" font-family="sans-serif">♪</text><text x="8" y="42" font-size="20" fill="#3fa3ff" font-family="sans-serif">♫</text><text x="76" y="56" font-size="16" fill="#34c77b" font-family="sans-serif">♪</text><rect x="62" y="64" width="9" height="16" rx="4" fill="#3b2f63"/><circle cx="66" cy="62" r="7" fill="#b9b2d0"/>`,
+  paint:`<ellipse cx="46" cy="20" rx="20" ry="7" fill="#ff5a5f"/><ellipse cx="74" cy="84" rx="18" ry="12" fill="#f2c06e" stroke="#d99c3f" stroke-width="3"/><circle cx="66" cy="82" r="3.5" fill="#ff5a5f"/><circle cx="75" cy="78" r="3.5" fill="#3fa3ff"/><circle cx="82" cy="85" r="3.5" fill="#34c77b"/><path d="M28 96 L46 70" stroke="#7a4a1e" stroke-width="4" stroke-linecap="round"/><path d="M44 73 L50 66" stroke="#ff6fae" stroke-width="7" stroke-linecap="round"/>`,
+  wash:`<path d="M20 82 H80 L74 98 H26Z" fill="#7cc2ff" stroke="#3fa3ff" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="72" r="6" fill="#e6f4ff" stroke="#7cc2ff" stroke-width="2"/><circle cx="50" cy="66" r="8" fill="#e6f4ff" stroke="#7cc2ff" stroke-width="2"/><circle cx="68" cy="74" r="5" fill="#e6f4ff" stroke="#7cc2ff" stroke-width="2"/><circle cx="60" cy="62" r="3" fill="#e6f4ff" stroke="#7cc2ff" stroke-width="2"/>`
+};
+function kidSvg(k,verb){const K=KIDS[k];
+  const hair=K.girl?`<circle cx="29" cy="40" r="9" fill="${K.hair}"/><circle cx="71" cy="40" r="9" fill="${K.hair}"/><path d="M30 36 Q50 6 70 36 Q50 24 30 36Z" fill="${K.hair}"/>`:`<path d="M30 36 Q32 10 50 12 Q68 10 70 36 Q50 22 30 36Z" fill="${K.hair}"/>`;
+  return `<svg viewBox="0 0 100 100"><path d="M24 98 Q24 58 50 58 Q76 58 76 98Z" fill="${K.shirt}"/><circle cx="50" cy="37" r="19" fill="#ffd9b3"/>${hair}
+   <circle cx="43" cy="39" r="2.7" fill="#3b2f63"/><circle cx="57" cy="39" r="2.7" fill="#3b2f63"/>
+   ${verb==='sing'?'<ellipse cx="50" cy="49" rx="4.5" ry="5.5" fill="#c0392b"/>':'<path d="M43 47 Q50 54 57 47" fill="none" stroke="#3b2f63" stroke-width="3" stroke-linecap="round"/>'}
+   <circle cx="37" cy="46" r="3.5" fill="#ff8fa8" opacity=".6"/><circle cx="63" cy="46" r="3.5" fill="#ff8fa8" opacity=".6"/>
+   <path d="M26 72 Q16 84 34 88M74 72 Q84 84 66 88" fill="none" stroke="#ffd9b3" stroke-width="7" stroke-linecap="round"/>${PROPS[verb]||''}</svg>`}
+const SUBJ=[{s:'I'},{s:'You'},{s:'We',n:2},{s:'They',n:2},{s:'He',third:1,g:'b'},{s:'She',third:1,g:'g'},{s:'Pam',third:1,k:'pam'},{s:'Anna',third:1,k:'anna'},{s:'Ben',third:1,k:'ben'},{s:'Sam',third:1,k:'sam'}];
+const NAMED=SUBJ.filter(s=>s.k);
+const VERBS=[{id:'cook',v:'cook',s:'cooks',obj:'soup'},{id:'play',v:'play',s:'plays',obj:'ball'},{id:'read',v:'read',s:'reads',obj:'a book'},{id:'sing',v:'sing',s:'sings',obj:'songs'},{id:'paint',v:'paint',s:'paints',obj:'pictures'},{id:'wash',v:'wash',s:'washes',obj:'dishes',es:1}];
+const subjByName=n=>SUBJ.find(s=>s.s===n);
+const vForm=(s,v)=>s.third?v.s:v.v;
+const verbHTML=(s,v)=>s.third?`${v.v}<span class="end ${v.es?'es':''}">${v.es?'es':'s'}</span>`:v.v;
+const sentenceOf=(s,v)=>`${s.s} ${vForm(s,v)} ${v.obj}.`;
+function kidKeys(s){const n=s.n||1;const girls=['pam','anna'],boys=['ben','sam'];let pool=s.k?[s.k]:s.g==='g'?girls:s.g==='b'?boys:Object.keys(KIDS);
+  const first=s.k||pool[Math.floor(Math.random()*pool.length)];const keys=[first];if(n>1)keys.push(Object.keys(KIDS).filter(k=>k!==first)[Math.floor(Math.random()*3)]);return keys}
+function kscene(s,v,chip=true){const keys=kidKeys(s);return `<div class="kw"><div class="group">${keys.map((k,i)=>`<span class="obj" style="--i:${i}">${kidSvg(k,v.id)}</span>`).join('')}</div>${chip?`<div class="who">${s.s}</div>`:''}</div>`}
+const kmini=(s,v)=>kidSvg(kidKeys(s)[0],v.id);
+function pickSV(n){const ss=cycle(SUBJ,n),vs=cycle(VERBS,n);return ss.map((s,i)=>({s,v:vs[i]}))}
+
+/* ---- topic definitions ---- */
+const TOPICS={};
+const objPair=n=>pickWords(n).map(w=>({w,o:shuffle(active().filter(x=>x.art!==w.art))[0]}));
+
+/* ===== A. This is … / These are … ===== */
+TOPICS.these={id:'these',title:'This is… / These are…',color:'#ff9f43',max:()=>N()*4+1,
+  intro:'Tap a card: <b>This is</b> one. <b>These are</b> many!',speakIntro:'This is one thing. These are many things.',mascotSay:'This is a cat. These are cats!',
+  rules:`<button class="rule s" data-say="This is a cat. This is for one."><b>This is a…</b>One thing<small>This is a <u>cat</u>.</small></button><button class="rule es" data-say="These are cats. These are for many."><b>These are…</b>Many things<small>These are <u>cats</u>.</small></button>`,
+  learnCards(box){const ws=LESSON.learnWords.map(a=>LESSON.words.find(w=>w.one===a));
+    box.innerHTML=ws.map(w=>`<div class="lcard" tabindex="0" role="button" data-a="${w.art}"><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap me</div></div>`).join('');
+    $$('#tCards .lcard').forEach(c=>{const w=wByArt(c.dataset.a);let many=false;
+      const paint=an_=>{$('.scene',c).innerHTML=group(w.art,many?3:1,an_&&many?1:-1);$('.label',c).innerHTML=many?`${hl('These are','b')} ${w.many}.`:`${hl('This is')} ${nameOf(w)}.`;c.classList.toggle('es',many);c.classList.toggle('many',many);$('.hint',c).textContent=many?'👆 tap to go back':'👆 tap me'};
+      paint(false);const act=()=>{many=!many;paint(true);SFX.pop();say(many?`These are ${w.many}.`:`This is ${nameOf(w)}.`);if(many)burstAt(c,14,.4)};
+      c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}})},
+  quizTitle:'Pick the Words',
+  quiz(n){return pickWords(n).map(w=>{const many=Math.random()<.5,ans=many?'These are':'This is',tail=many?`${w.many}.`:`${nameOf(w)}.`;
+    return{scene:group(w.art,many?3:1),q:`${blank} ${tail}`,full:`${hl(ans,many?'b':'')} ${tail}`,options:shuffle(['This is','These are']).map(l=>({label:l,cls:l==='These are'?'es':'s'})),ans,say:`${ans} ${tail}`}})},
+  sort:{title:'This is or These are?',hint:'One thing or many things? 🤔',labels:[{t:'This is…',sub:'one thing'},{t:'These are…',sub:'many things'}],
+    items(n){return pickWords(n).map(w=>{const many=Math.random()<.5;return{scene:group(w.art,many?3:1),text:many?w.many:w.one,b:many?1:0,mini:ART[w.art](),say:many?`These are ${w.many}`:`This is ${nameOf(w)}`}})}},
+  listen(n){return pickWords(n).map(w=>{const many=Math.random()<.5,o=shuffle(active().filter(x=>x.art!==w.art))[0];
+    return{say:many?`These are ${w.many}.`:`This is ${nameOf(w)}.`,opts:shuffle([{html:group(w.art,many?3:1),ok:1},{html:group(w.art,many?1:3)},{html:group(o.art,many?3:1)}])}})},
+  build(n){return pickWords(n).map(w=>{const many=Math.random()<.5;return{scene:group(w.art,many?3:1),words:many?['These','are',w.many]:['This','is',an(w.one),w.one]}})},
+  moves(){const acts=[{em:'✏️',text:'Hold up <b>1 pencil</b>.<br>Say: <b>This is a pencil.</b>',say:'Hold up one pencil. Say: This is a pencil.'},
+    {em:'✏️',text:'Hold up <b>2 pencils</b>.<br>Say: <b>These are pencils.</b>',say:'Hold up two pencils. Say: These are pencils.'},
+    {em:'👃',text:'Touch your <b>nose</b>.<br>Say: <b>This is my nose.</b>',say:'Touch your nose. Say: This is my nose.'},
+    {em:'👀',text:'Touch your <b>eyes</b>.<br>Say: <b>These are my eyes.</b>',say:'Touch your eyes. Say: These are my eyes.'},
+    {em:'👂',text:'Touch your <b>ears</b>.<br>Say: <b>These are my ears.</b>',say:'Touch your ears. Say: These are my ears.'}];
+    const rv=pickWords(2).map((w,k)=>{const many=Math.random()<.5,good=k===0;const showMany=good?many:!many;
+      return{type:'reveal',scene:group(w.art,many?3:1),text:`${showMany?'These are':'This is'} ${showMany?w.many:nameOf(w)}.`,say:`${showMany?'These are':'This is'} ${showMany?w.many:nameOf(w)}.`,
+        ans:good?'👍 Right!':`👎 Wrong! ${many?'These are '+w.many:'This is '+nameOf(w)}.`}});
+    return shuffle([...shuffle(acts).slice(0,3).map(a=>({type:'act',...a})),...rv])}};
+
+/* ===== B. Simple present: I cook / She cooks ===== */
+TOPICS.present={id:'present',title:'I cook · She cooks',color:'#34c77b',max:()=>N()*4+1,
+  intro:'Tap a card to meet a new friend. Watch the verb! 👀',speakIntro:'I cook. You cook. She cooks. He cooks. Pam cooks.',mascotSay:'I cook. She cooks. Watch the s!',
+  rules:`<button class="rule s" data-say="I, you, we, they. No S! I cook. You cook. We cook. They cook."><b>I · You · We · They</b>verb stays the same<small>I <u>cook</u>. We <u>play</u>.</small></button><button class="rule es" data-say="He, she, or a name. Add S! She cooks. He plays. Pam reads."><b>He · She · Pam · Ben</b>add <u>s</u> to the verb<small>She <u>cooks</u>. Pam <u>plays</u>.</small></button>`,
+  learnCards(box){const SEQ=['I','You','She','He','Pam','Ben','We','They'].map(subjByName);
+    box.innerHTML=VERBS.map((v,i)=>`<div class="lcard" tabindex="0" role="button" data-i="${i}"><div class="tag"></div><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap for the next friend</div></div>`).join('');
+    $$('#tCards .lcard').forEach(c=>{const v=VERBS[+c.dataset.i];let n=0;
+      const paint=()=>{const s=SEQ[n%SEQ.length];$('.scene',c).innerHTML=kscene(s,v);$('.label',c).innerHTML=`${s.s} ${verbHTML(s,v)} ${v.obj}.`;$('.tag',c).textContent='+'+(v.es?'es':'s');c.classList.toggle('many',!!s.third);c.classList.toggle('es',!!s.third);};
+      paint();const act=()=>{n++;paint();SFX.pop();const s=SEQ[n%SEQ.length];say(sentenceOf(s,v))};
+      c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}})},
+  quizTitle:'Pick the Verb',
+  quiz(n){return pickSV(n).map(({s,v})=>{const right=vForm(s,v);return{scene:kscene(s,v),q:`${s.s} ${blank} ${v.obj}.`,full:`${s.s} ${verbHTML(s,v)} ${v.obj}.`,options:shuffle([v.v,v.s]).map(l=>({label:l,cls:l===v.s?'es':'s'})),ans:right,say:sentenceOf(s,v)}})},
+  sort:{title:'Add an s?',hint:'Does the verb need an s? 🤔',labels:[{t:'no s',sub:'I · you · we · they'},{t:'+ s',sub:'he · she · Pam · Ben'}],
+    items(n){return pickSV(n).map(({s,v})=>({scene:kscene(s,v,false),text:s.s,b:s.third?1:0,mini:kmini(s,v),say:sentenceOf(s,v)}))}},
+  listen(n){return pickSV(n).map(({v})=>{const s=NAMED[Math.floor(Math.random()*4)],v2=shuffle(VERBS.filter(x=>x!==v))[0],s2=shuffle(NAMED.filter(x=>x!==s))[0];
+    return{say:sentenceOf(s,v),opts:shuffle([{html:kscene(s,v),ok:1},{html:kscene(s,v2)},{html:kscene(s2,v)}])}})},
+  build(n){return pickSV(n).map(({s,v})=>({scene:kscene(s,v),words:[s.s,vForm(s,v),...v.obj.split(' ')]}))},
+  moves(){const acts=[{em:'🍳',text:'Pretend to <b>cook</b>.<br>Say: <b>I cook.</b>',say:'Pretend to cook. Say: I cook.'},
+    {em:'⚽',text:'Pretend to <b>play</b> ball.<br>Everybody say: <b>We play.</b>',say:'Pretend to play ball. Everybody say: We play.'},
+    {em:'📖',text:'Be <b>Pam</b>. Read a book.<br>Say: <b>Pam reads.</b>',say:'Be Pam. Read a book. Say: Pam reads.'},
+    {em:'🎤',text:'Sing a song. Say: <b>I sing.</b><br>Point to a friend: <b>She sings.</b>',say:'Sing a song. Say: I sing. Point to a friend. Say: She sings.'},
+    {em:'🎨',text:'Be <b>Ben</b>. Paint a picture.<br>Say: <b>Ben paints.</b>',say:'Be Ben. Paint a picture. Say: Ben paints.'}];
+    const rv=pickSV(2).map(({s,v},k)=>{const good=k===0,form=good?vForm(s,v):(s.third?v.v:v.s);
+      return{type:'reveal',scene:kscene(s,v),text:`${s.s} ${form} ${v.obj}.`,say:`${s.s} ${form} ${v.obj}.`,ans:good?'👍 Right!':`👎 Wrong! ${sentenceOf(s,v)}`}});
+    return shuffle([...shuffle(acts).slice(0,3).map(a=>({type:'act',...a})),...rv])}};
+
+/* ===== C. This is … / This is not … ===== */
+const sentIs=(w,pos)=>pos?`This is ${nameOf(w)}.`:`This is not ${nameOf(w)}.`;
+TOPICS.isnot={id:'isnot',title:'This is · This is not',color:'#9b6bff',max:()=>N()*4+1,
+  intro:'Tap a card. It <b>is</b> a cat, it is <b>not</b> a ball!',speakIntro:'This is a cat. This is not a ball.',mascotSay:'This is a cat. This is not a ball!',
+  rules:`<button class="rule s" data-say="This is a cat. Yes! It is a cat."><b>✅ This is a…</b>Yes, it is!<small>This <u>is</u> a cat.</small></button><button class="rule es" data-say="This is not a ball. No! It is not a ball."><b>❌ This is not a…</b>No, it is not!<small>This <u>is not</u> a ball.</small></button>`,
+  learnCards(box){const ws=LESSON.learnWords.map(a=>LESSON.words.find(w=>w.one===a));
+    box.innerHTML=ws.map(w=>`<div class="lcard" tabindex="0" role="button" data-a="${w.art}"><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap me</div></div>`).join('');
+    $$('#tCards .lcard').forEach(c=>{const w=wByArt(c.dataset.a);let neg=false,o=null;
+      const paint=()=>{$('.scene',c).innerHTML=neg?`<div class="group" style="--sz:72px"><span class="obj" style="--i:0">${ART[w.art]()}</span></div>${crossed(group(o.art,1))}`:group(w.art,1);
+        $('.label',c).innerHTML=neg?`${hl('This is not','b')} ${nameOf(o)}.`:`${hl('This is')} ${nameOf(w)}.`;c.classList.toggle('es',neg);c.classList.toggle('many',neg);$('.hint',c).textContent=neg?'👆 tap to go back':'👆 tap me'};
+      paint();const act=()=>{neg=!neg;if(neg)o=shuffle(active().filter(x=>x.art!==w.art))[0];paint();SFX.pop();say(neg?`This is not ${nameOf(o)}.`:`This is ${nameOf(w)}.`)};
+      c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}})},
+  quizTitle:'Is or Is not?',
+  quiz(n){return objPair(n).map(({w,o})=>{const pos=Math.random()<.5,t=pos?w:o,ans=pos?'is':'is not';
+    return{scene:group(w.art,1),q:`This ${blank} ${nameOf(t)}.`,full:`This ${hl(ans,pos?'':'b')} ${nameOf(t)}.`,options:['is','is not'].map(l=>({label:l,cls:l==='is'?'s':'es'})),ans,say:sentIs(t,pos)}})},
+  sort:{title:'Right or Wrong?',hint:'Is the sentence right? 🤔',labels:[{t:'✅ Right',sub:'the sentence is true'},{t:'❌ Wrong',sub:'the sentence is not true'}],
+    items(n){return objPair(n).map(({w,o})=>{const pos=Math.random()<.5,match=Math.random()<.5,t=match?w:o,right=pos===match;
+      return{scene:group(w.art,1),text:sentIs(t,pos),b:right?0:1,mini:ART[w.art](),say:sentIs(t,pos)}})}},
+  listen(n){return objPair(n).map(({w,o})=>{const pos=Math.random()<.5,match=Math.random()<.5,t=match?w:o,right=pos===match;
+    return{say:sentIs(t,pos),top:group(w.art,1),opts:[{html:'<span style="font-size:80px">✅</span>',ok:right?1:0},{html:'<span style="font-size:80px">❌</span>',ok:right?0:1}]}})},
+  build(n){return objPair(n).map(({w,o})=>{const pos=Math.random()<.5;return{scene:pos?group(w.art,1):crossed(group(o.art,1)),words:pos?['This','is',an(w.one),w.one]:['This','is','not',an(o.one),o.one]}})},
+  moves(){const acts=[{em:'✏️',text:'Hold up a <b>pencil</b>.<br>Say: <b>This is a pencil.</b>',say:'Hold up a pencil. Say: This is a pencil.'},
+    {em:'📕',text:'Hold up a <b>book</b>.<br>Say: <b>This is not a pencil.</b>',say:'Hold up a book. Say: This is not a pencil.'},
+    {em:'👃',text:'Touch your <b>nose</b>.<br>Say: <b>This is not my ear.</b>',say:'Touch your nose. Say: This is not my ear.'},
+    {em:'🪑',text:'Pat your <b>chair</b>.<br>Say: <b>This is a chair.</b>',say:'Pat your chair. Say: This is a chair.'},
+    {em:'🚪',text:'Point to the <b>door</b>.<br>Say: <b>This is not a window.</b>',say:'Point to the door. Say: This is not a window.'}];
+    const rv=objPair(2).map(({w,o},k)=>{const pos=Math.random()<.5,match=k===0?true:false,t=match?w:o;const right=pos===match;
+      return{type:'reveal',scene:group(w.art,1),text:sentIs(t,pos),say:sentIs(t,pos),ans:right?'👍 Thumbs up! Right!':'👎 Thumbs down! Wrong!'}});
+    return shuffle([...shuffle(acts).slice(0,3).map(a=>({type:'act',...a})),...rv])}};
+
+/* ---- generic stage renderers ---- */
+function tLearn(){
+  TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:${T.color}">Grammar</span><h2>${T.title}</h2><button class="speak" id="tSpk" aria-label="Read aloud">🔊</button></div>
+   <div class="guide"><button class="mascot" id="tMascot" aria-label="Ollie"></button><div class="bubble">${T.intro}</div></div>
+   <div class="rules">${T.rules}</div><div class="cards" id="tCards"></div>
+   <div class="center"><button class="bigbtn" data-go="1">Let's Practice! 🎮</button></div></div>`;
+  const m=$('#tMascot');m.innerHTML=ART.owl();m.onclick=()=>{hop(m);SFX.pop();say(T.mascotSay)};$('#tSpk').onclick=()=>{SFX.tap();say(T.speakIntro)};
+  T.learnCards($('#tCards'))}
+
+/* Pick */
+let tq={items:[],i:0,missed:false,done:false};
+function tQuiz(){tq={items:T.quiz(N()),i:0,missed:false,done:false};
+  TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:${T.color}">Pick</span><h2>${T.quizTitle}</h2><button class="speak" id="tqSpk" aria-label="Hear it">🔊</button></div>
+   <div class="hudline"><div class="bubble" id="tqBubble">Pick the right one! 🪄</div><div class="dots" id="tqDots"></div></div>
+   <div class="slot" id="tqScene" style="max-width:460px;margin:8px auto;--sz:92px"></div><div class="prompt" id="tqQ"></div><div class="choices" id="tqChoices"></div>
+   <div class="center"><button class="bigbtn" id="tqNext" hidden>Next ➡️</button></div></div>`;
+  dots('tqDots',N());$('#tqSpk').onclick=()=>{SFX.tap();say(tq.items[tq.i].say)};
+  $('#tqNext').onclick=()=>{if(tq.i<tq.items.length-1){tq.i++;nextTeam();showTQ();SFX.pop()}else go(2)};showTQ()}
+function showTQ(){const it=tq.items[tq.i];tq.missed=false;tq.done=false;nowDot('tqDots',tq.i);$('#tqNext').hidden=true;
+  $('#tqScene').innerHTML=it.scene;$('#tqQ').innerHTML=it.q;$('#tqBubble').textContent='Pick the right one! 🪄';
+  $('#tqChoices').innerHTML=it.options.map(o=>`<button class="choice ${o.cls||''}" data-l="${esc(o.label)}">${o.label}</button>`).join('');
+  $$('#tqChoices .choice').forEach(b=>b.onclick=()=>{if(tq.done||b.disabled)return;
+    if(b.dataset.l!==it.ans){tq.missed=true;b.classList.add('wrong');b.disabled=true;SFX.boing();$('#tqBubble').textContent='Oops! Try another 💪';say('Oops! Try again.');return}
+    tq.done=true;clearTimer();b.classList.add('right');$$('#tqChoices .choice').forEach(x=>x.disabled=true);setDot('tqDots',tq.i,tq.missed?'miss':'ok');SFX.chime();burstAt($('#tqScene'),45,.7);
+    $('#tqQ').innerHTML=it.full;if(!tq.missed)award(T.id+':q'+tq.i,$('#tqScene'));say(it.say);$('#tqBubble').textContent='Super! 🌟';
+    const last=tq.i===tq.items.length-1;$('#tqNext').textContent=last?'Next: Sort 🧺':'Next ➡️';$('#tqNext').hidden=false});
+  say(it.say.replace(/\.$/,'?').replace(/^/,'')&&'Pick the right one.');startTimer()}
+
+/* Sort */
+let ts={items:[],i:0,missed:false,busy:false};
+function tSort(){const cfg=T.sort;ts={items:cfg.items(N()),i:0,missed:false,busy:false};
+  TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:var(--orange)">Practice</span><h2>${cfg.title}</h2></div>
+   <div class="hudline"><div class="bubble" id="tsBubble">${cfg.hint}</div><div class="dots" id="tsDots"></div></div>
+   <div class="sorter"><div class="dropzone" id="tsDrop"></div></div>
+   <div class="baskets">${cfg.labels.map((l,k)=>`<button class="basket ${k?'many':''}" data-b="${k}"><svg class="bk" viewBox="0 0 150 96">${ART.basket(k?'#ff6fae':'#3fa3ff').replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>${l.t}<span class="sub">${l.sub}</span><div class="stash"></div></button>`).join('')}</div>
+   <div class="center"><button class="bigbtn" id="tsNext" hidden data-go="3">Next: Listen 👂</button></div></div>`;
+  dots('tsDots',N());$$('#stage-t .basket').forEach(b=>b.onclick=()=>{if(!ts.busy&&$('#tDrag'))tAnsSort(+b.dataset.b)});showTS()}
+function showTS(){const it=ts.items[ts.i];ts.missed=false;ts.busy=false;nowDot('tsDots',ts.i);
+  $('#tsDrop').innerHTML=`<div class="drag" id="tDrag">${it.scene}<div class="w" style="font-size:${it.text.length>12?30:44}px">${it.text}</div></div>`;$('#tsBubble').textContent=T.sort.hint;
+  tBindDrag($('#tDrag'));say(it.say);startTimer()}
+const tBasketAt=(x,y)=>document.elementsFromPoint(x,y).map(n=>n.closest&&n.closest('#stage-t .basket')).find(Boolean)||null;
+function tBindDrag(el){let sx,sy,moved=false,id=null;
+  el.addEventListener('pointerdown',e=>{if(ts.busy)return;id=e.pointerId;el.setPointerCapture(id);sx=e.clientX;sy=e.clientY;moved=false});
+  el.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)>8){moved=true;el.classList.add('dragging')}
+    if(moved){el.style.transform=`translate(${dx}px,${dy}px) scale(.85) rotate(${dx/20}deg)`;const b=tBasketAt(e.clientX,e.clientY);$$('#stage-t .basket').forEach(x=>x.classList.toggle('hot',x===b))}});
+  const end=e=>{if(id!==e.pointerId)return;try{el.releasePointerCapture(id)}catch(_){}id=null;$$('#stage-t .basket').forEach(x=>x.classList.remove('hot'));
+    if(moved){const b=tBasketAt(e.clientX,e.clientY);el.classList.remove('dragging');el.style.transform='';if(b)tAnsSort(+b.dataset.b)}
+    else{SFX.tap();say(ts.items[ts.i].say);el.classList.remove('wob');void el.offsetWidth;el.classList.add('wob')}};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+function tAnsSort(choice){if(ts.busy)return;const it=ts.items[ts.i],bk=$(`#stage-t .basket[data-b="${choice}"]`);
+  if(choice!==it.b){ts.missed=true;SFX.boing();bk.classList.remove('shake');void bk.offsetWidth;bk.classList.add('shake');$('#tDrag').classList.add('shake');$('#tsBubble').textContent='Hmm… think again! 💪';say('Hmm. Think again.');return}
+  ts.busy=true;clearTimer();SFX.chime();setDot('tsDots',ts.i,ts.missed?'miss':'ok');if(!ts.missed)award(T.id+':s'+ts.i,$('#tDrag'));
+  const mini=document.createElement('div');mini.innerHTML=it.mini;$('.stash',bk).appendChild(mini.firstChild);burstAt(bk,30,.6);
+  $('#tsBubble').textContent=['Yes! 🎉','Super! 🌟','You got it! 👏'][ts.i%3];say(it.say);const di=$('#tDrag');di.style.transform='scale(0)';di.style.opacity='0';
+  setTimeout(()=>{ts.i++;nextTeam();if(ts.i<ts.items.length)showTS();else{$('#tsDrop').innerHTML='<div class="head" style="font-size:42px;text-align:center">🎉 All sorted!</div>';SFX.fanfare();confetti(90);say('Great sorting!');$('#tsNext').hidden=false}},1100)}
+
+/* Listen */
+let tl={items:[],i:0,missed:false,done:false};
+function tListen(){tl={items:T.listen(N()),i:0,missed:false,done:false};
+  TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:var(--blue)">Listen</span><h2>Listen &amp; Pick</h2></div>
+   <div class="hudline"><div class="bubble" id="tlBubble">Listen carefully! 👂</div><div class="dots" id="tlDots"></div></div>
+   <div class="listen-top"><button class="ear" id="tlEar" aria-label="Hear again">🔊</button><div class="heard" id="tlHeard" style="font-size:34px"></div><div id="tlTop" style="--sz:80px"></div></div>
+   <div class="opts" id="tlOpts"></div><div class="center"><button class="bigbtn" id="tlNext" hidden data-go="4">Next: Build 🧩</button></div></div>`;
+  dots('tlDots',N());$('#tlEar').onclick=()=>{SFX.tap();say(tl.items[tl.i].say);hop($('#tlEar'))};showTL()}
+function showTL(){const it=tl.items[tl.i];tl.missed=false;tl.done=false;nowDot('tlDots',tl.i);$('#tlNext').hidden=true;
+  $('#tlHeard').textContent=textHint()?it.say:'🎧 …';$('#tlTop').innerHTML=it.top||'';
+  $('#tlOpts').style.gridTemplateColumns=`repeat(${it.opts.length},1fr)`;$('#tlOpts').innerHTML=it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.html}</button>`).join('');
+  $$('#tlOpts .opt').forEach(b=>b.onclick=()=>{if(tl.done)return;const o=it.opts[+b.dataset.k];
+    if(!o.ok){tl.missed=true;b.classList.add('wrong');SFX.boing();$('#tlBubble').textContent='Not that one. Listen again! 💪';setTimeout(()=>say(it.say),500);return}
+    tl.done=true;clearTimer();b.classList.add('right');setDot('tlDots',tl.i,tl.missed?'miss':'ok');SFX.chime();burstAt(b,40,.6);$('#tlHeard').textContent=it.say;
+    if(!tl.missed)award(T.id+':l'+tl.i,b);$('#tlBubble').textContent='You have good ears! 🌟';
+    setTimeout(()=>{tl.i++;nextTeam();if(tl.i<tl.items.length)showTL();else{$('#tlHeard').textContent='🎉 Great listening!';$('#tlTop').innerHTML='';SFX.fanfare();confetti(90);$('#tlNext').hidden=false}},1500)});
+  $('#tlBubble').textContent='Listen carefully! 👂';setTimeout(()=>say(it.say),300);startTimer()}
+
+/* Build the sentence */
+let tb={items:[],i:0,pos:0,missed:false,done:false};
+function tBuild(){tb={items:T.build(N()),i:0,pos:0,missed:false,done:false};
+  TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:var(--pink)">Build</span><h2>Build the Sentence</h2></div>
+   <div class="hudline"><div class="bubble" id="tbBubble">Tap the words in order! 🧩</div><div class="dots" id="tbDots"></div></div>
+   <div class="slot" id="tbScene" style="max-width:460px;margin:8px auto;--sz:84px"></div><div class="slots" id="tbSlots"></div><div class="chips" id="tbChips"></div>
+   <div class="center"><button class="bigbtn" id="tbNext" hidden>Next ➡️</button></div></div>`;
+  dots('tbDots',N());$('#tbNext').onclick=()=>{if(tb.i<tb.items.length-1){tb.i++;nextTeam();showTB();SFX.pop()}else go(5)};showTB()}
+function showTB(){const it=tb.items[tb.i];tb.pos=0;tb.missed=false;tb.done=false;nowDot('tbDots',tb.i);$('#tbNext').hidden=true;$('#tbScene').innerHTML=it.scene;
+  const sentence=it.words.join(' ')+'.';$('#tbBubble').textContent='Tap the words in order! 🧩';
+  $('#tbSlots').innerHTML=it.words.map(()=>'<span class="sw"></span>').join('');
+  $('#tbChips').innerHTML=shuffle(it.words).map(w=>`<button class="chip" data-w="${esc(w)}">${w}</button>`).join('');
+  $$('#tbChips .chip').forEach(b=>b.onclick=()=>{if(tb.done||b.disabled)return;const exp=it.words[tb.pos];
+    if(b.dataset.w===exp){b.disabled=true;b.style.visibility='hidden';const sl=$$('#tbSlots .sw')[tb.pos];sl.textContent=exp;sl.classList.add('on');tb.pos++;SFX.pop();
+      if(tb.pos===it.words.length){tb.done=true;clearTimer();setDot('tbDots',tb.i,tb.missed?'miss':'ok');SFX.chime();burstAt($('#tbSlots'),50,.7);if(!tb.missed)award(T.id+':b'+tb.i,$('#tbSlots'));say(sentence);$('#tbBubble').textContent='You built it! 🎉';
+        const last=tb.i===tb.items.length-1;$('#tbNext').textContent=last?'Next: Move! 🕺':'Next ➡️';$('#tbNext').hidden=false}}
+    else{tb.missed=true;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');SFX.boing();$('#tbBubble').textContent='Not yet! Look at the picture 👀'}});
+  say('Build the sentence.');startTimer(30)}
+
+/* Move */
+let tm={rounds:[],i:0};
+function tMove(){tm={rounds:T.moves(),i:0};
+  TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:var(--green)">Move!</span><h2>Move &amp; Groove</h2></div>
+   <div class="hudline"><div class="bubble" id="tmBubble">Everybody stand up! 🕺</div><div class="dots" id="tmDots"></div></div>
+   <div class="movecard" id="tmCard"></div><div class="btnrow" id="tmBtns"></div></div>`;dots('tmDots',tm.rounds.length);showTM()}
+function showTM(){const r=tm.rounds[tm.i];nowDot('tmDots',tm.i);clearTimer();
+  if(r.type==='act'){$('#tmCard').innerHTML=`<div class="em">${r.em}</div><div class="big">${r.text}</div>`;$('#tmBubble').textContent='Action time! 🎶';say(r.say);
+    $('#tmBtns').innerHTML=`<button class="bigbtn alt small" id="tmHear">🔊 Hear it</button><button class="bigbtn" id="tmDone">We did it! ✅</button>`;$('#tmHear').onclick=()=>say(r.say)}
+  else{$('#tmCard').innerHTML=`${r.scene}<div class="big" style="font-size:38px">${r.text}</div><div class="ans" id="tmAns"></div>`;$('#tmBubble').textContent='Is it right? 👍 or 👎 — show with your thumbs!';say(r.say);
+    $('#tmBtns').innerHTML=`<button class="bigbtn alt small" id="tmHear">🔊 Hear it</button><button class="bigbtn pink" id="tmShow">👀 Show answer</button><button class="bigbtn" id="tmDone" hidden>Next ✅</button>`;
+    $('#tmHear').onclick=()=>say(r.say);$('#tmShow').onclick=()=>{$('#tmAns').textContent=r.ans;say(r.ans.replace(/[^\w\s.!']/g,''));$('#tmShow').hidden=true;$('#tmDone').hidden=false;SFX.chime()}}
+  $('#tmDone').onclick=()=>{SFX.chime();burstAt($('#tmDone'),25,.5);setDot('tmDots',tm.i,'ok');
+    if(tm.i<tm.rounds.length-1){tm.i++;nextTeam();showTM()}
+    else{award(T.id+':move',$('#tmCard'));$('#tmCard').innerHTML='<div class="em">🎉</div><div class="big">Great moving!</div>';$('#tmBtns').innerHTML='<button class="bigbtn" data-go="6">See my stars! 🏆</button>';SFX.fanfare();confetti(90);say('Great moving!')}}}
+const TINIT={learn:()=>tLearn(),quiz:()=>tQuiz(),sort:()=>tSort(),listen:()=>tListen(),build:()=>tBuild(),move:()=>tMove(),reward:()=>showReward()};
+
+/* ---- Topic picker (Grammar home) ---- */
+const HOME=[
+  {id:'plural',color:'#ff6fae',title:'One & Many',ex:'1 cat → 2 cats',prev:()=>group('cat',1)+group('cat',2)},
+  {id:'these',color:'#ff9f43',title:'This is… / These are…',ex:'This is a cat. These are cats.',prev:()=>group('apple',1)+group('apple',3)},
+  {id:'present',color:'#34c77b',title:'I cook · She cooks',ex:'I play. Pam plays.',prev:()=>`<div class="group"><span class="obj" style="--i:0">${kidSvg('ben','cook')}</span><span class="obj" style="--i:1">${kidSvg('pam','play')}</span></div>`},
+  {id:'isnot',color:'#9b6bff',title:'This is · This is not',ex:'This is a hat. This is not a cup.',prev:()=>group('hat',1)+crossed(group('cup',1))}];
+function showHome(){clearTimer();T=null;curSteps=STEPS;
+  $$('#mod-grammar .stage').forEach(s=>s.classList.remove('active'));$('#gprogress').hidden=true;$('#grammarHome').hidden=false;
+  $('#grammarHome').innerHTML=`<div class="panel" style="margin-top:20px"><div class="title-row"><span class="badge">Grammar</span><h2>Choose a topic</h2><button class="speak" data-say="Choose a topic! Tap a big card to start.">🔊</button></div>
+    <div class="topics">${HOME.map((t,i)=>`<button class="topic" style="--tc:${t.color}" data-id="${t.id}"><span class="no">${i+1}</span><div class="pv">${t.prev()}</div><h3>${t.title}</h3><div class="ex">${t.ex}</div></button>`).join('')}</div></div>`;
+  $$('#grammarHome .topic').forEach(b=>b.onclick=()=>{SFX.pop();enterTopic(b.dataset.id)});scrollTo({top:0,behavior:'smooth'})}
+function enterTopic(id){clearTimer();resetGame();
+  if(id==='plural'){T=null;curSteps=STEPS;buildSteps(STEPS);buildLearn()}else{T=TOPICS[id];curSteps=TSTEPS;buildSteps(TSTEPS)}
+  go(0);const t=HOME.find(h=>h.id===id);setTimeout(()=>say(t.title.replace(/[·…]/g,' ')),400)}
+
+/* =====================================================================
    INIT
    ===================================================================== */
 function init(){
   $('#logo').innerHTML=ART.owl();$('#logo').firstChild.setAttribute('style','width:50px;height:50px');$('#starIcon').innerHTML=ART.starIcon();
   [['mascotLearn','Hi! I am Ollie the owl. Tap the cards to see many!'],['mascotReward','Well done! You are so wise!']].forEach(([id,t])=>{const m=$('#'+id);m.innerHTML=ART.owl();m.onclick=()=>{hop(m);SFX.pop();say(t)}});
   $('#muteBtn').onclick=()=>setMuted(!state.muted);
-  setBig(!!settings.big);buildSteps();buildLearn();renderTeams();go(0);
+  setBig(!!settings.big);curSteps=STEPS;buildLearn();renderTeams();showHome();
   document.body.addEventListener('pointerdown',()=>{try{ac()}catch(e){}},{once:true});
   addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
 }
