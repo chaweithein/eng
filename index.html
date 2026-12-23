@@ -288,7 +288,15 @@ main{position:relative;z-index:2;max-width:1060px;margin:14px auto 120px;padding
 #timer.low{color:var(--red);border-color:var(--red);animation:bump .6s infinite}
 .plus{position:fixed;z-index:60;pointer-events:none;font-family:var(--font-head);font-size:44px;color:var(--sun-d);text-shadow:0 3px 0 #fff,0 0 12px #fff;animation:rise 1.1s ease-out forwards}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100}
-body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,body.big main{zoom:1.3}
+/* Big Screen = full screen, only the lesson content */
+#bigbar{display:none;position:fixed;top:10px;right:12px;z-index:70;gap:6px;align-items:center;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 8px 5px 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);font-family:var(--font-head);font-size:22px}
+#bigbar .bbs{color:var(--sun-d);font-weight:700;margin-right:4px}
+#bigbar button{width:42px;height:42px;border-radius:50%;background:#f0ebff;font-size:20px;display:grid;place-items:center;padding:0}
+#bigbar button.x{background:#ffe2e2}
+body.big #bigbar{display:flex}
+body.big header,body.big .tools,body.big #gprogress{display:none!important}
+body.big main{zoom:var(--bz,1.3);margin-top:14px}
+body.big .teamsbar{zoom:var(--bz,1.3);padding-top:6px;max-width:calc(100% - 420px);margin-right:auto}
 
 /* ---------- Animations ---------- */
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
@@ -344,12 +352,20 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
   .sheet h1{font-size:30px;margin-bottom:4px}
   .sheet .meta{display:flex;justify-content:space-between;font-family:var(--font-head);font-size:20px;margin:8px 0 14px}
   .sheet .meta span{border-bottom:2px solid #333;min-width:200px;display:inline-block}
-  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .pitem{border:2.5px solid #333;border-radius:16px;padding:8px;text-align:center;--sz:60px;break-inside:avoid}
-  .pitem .words{display:flex;gap:18px;justify-content:center;font-family:var(--font-head);font-size:28px;margin-top:6px}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pitem{border:2.5px solid #333;border-radius:16px;padding:6px;text-align:center;--sz:46px;break-inside:avoid}
+  .pitem .pair{display:flex;align-items:center;justify-content:space-around;--sz:46px}.pitem .pair b{font-size:30px}
+  .sent{font-family:var(--font-head);font-size:22px;margin-top:4px;line-height:1.5}
+  .sent .ch{border:2px dashed #888;border-radius:999px;padding:0 12px;margin:0 4px;display:inline-block}
+  .sent u.wide{display:inline-block;min-width:150px;border-bottom:2px solid #333}
+  .tick{margin-top:2px}.tick span{display:inline-grid;place-items:center;width:32px;height:32px;border:2.5px solid #333;border-radius:50%;margin:0 12px;font-size:19px}
+  .rulebox{margin-top:10px;border:2.5px dashed #333;border-radius:14px;padding:8px 14px;font-family:var(--font-head);font-size:20px;text-align:center}
+  .outline svg text{stroke:none!important;filter:grayscale(1) contrast(1.15)}.outline .crossed .xmark{color:#333;text-shadow:none;font-size:44px;line-height:1}.outline .crossed{vertical-align:top}
+  .who{background:#fff!important;color:#333!important;border:2px solid #333;font-size:16px!important;margin-top:0!important;line-height:1.2}
+  .pitem .words{display:flex;gap:18px;justify-content:center;font-family:var(--font-head);font-size:26px;margin-top:4px}
   .pitem .words span{border:2px dashed #888;border-radius:999px;padding:0 16px}
-  .mrow{display:flex;justify-content:space-between;align-items:center;padding:6px 40px;--sz:60px}
-  .mrow .wd{font-family:var(--font-head);font-size:32px;border:2px solid #333;border-radius:14px;padding:6px 26px}
+  .mrow{display:flex;justify-content:space-between;align-items:center;padding:2px 40px;--sz:44px}
+  .mrow .wd{font-family:var(--font-head);font-size:28px;border:2px solid #333;border-radius:14px;padding:2px 22px}
   .mrow .pic{border:2px solid #333;border-radius:14px;padding:4px 14px}
   .writeline{font-family:var(--font-head);font-size:30px;margin:6px 0}
   .writeline u{display:inline-block;min-width:170px;border-bottom:2px solid #333}
@@ -405,10 +421,10 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
     <div class="guide"><button class="mascot" id="mascotLearn" aria-label="Ollie the owl"></button><div class="bubble" id="learnBubble">Tap a card to see <b>many</b>! ✨</div></div>
     <div class="rules">
       <button class="rule s" data-say="Add S to most words. One cat, two cats."><b>+ s</b>Most words<small>cat → cat<span style="background:#fff;color:var(--c-s);border-radius:6px;padding:0 4px">s</span></small></button>
-      <button class="rule es" data-say="Add E S to words that end in s, x, s h, or c h. One bus, two buses."><b>+ es</b>Words ending in s, x, sh, ch<small>bus → bus<span style="background:#fff;color:var(--c-es);border-radius:6px;padding:0 4px">es</span></small></button>
+      <button class="rule es" data-say="Add E S to words that end in s, x, s h, or c h. One bus, two buses."><b>+ es</b>Words ending in s, x, sh, ch (and some o)<small>bus → bus<span style="background:#fff;color:var(--c-es);border-radius:6px;padding:0 4px">es</span></small></button>
     </div>
     <div class="cards" id="learnCards"></div>
-    <div class="center"><button class="bigbtn" data-go="1">Let's Practice! 🧺</button></div>
+    <div class="center btnrow"><button class="bigbtn alt small" id="learnRoll">🔀 New words</button><button class="bigbtn" data-go="1">Let's Practice! 🧺</button></div>
   </div></section>
 
   <section class="stage" id="stage-sort"><div class="panel">
@@ -489,6 +505,7 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
     <div class="toggle" id="dictToggle"><button class="on" data-m="1">1 One</button><button data-m="3">Many</button></div>
     <button class="bigbtn small alt" id="dictGameBtn">🔤 First Letter Game</button></div>
   <div class="note">Tap a picture to hear the word and its spelling.</div>
+  <div class="opt-big" id="dictChips" style="margin:6px 0 14px"></div>
   <div class="dgrid" id="dgrid"></div>
   <div id="dictGame" hidden></div>
 </div></div>
@@ -504,6 +521,7 @@ body.big header{zoom:1.15}body.big .tools,body.big .teamsbar,body.big .progress,
 </div></div>
 </main>
 
+<div id="bigbar" aria-label="Big screen controls"><span class="bbs">⭐ <b id="bbStars">0</b></span><button data-m="grammar" aria-label="Grammar topics" title="Grammar">📖</button><button data-m="dictionary" aria-label="Picture Dictionary" title="Picture Dictionary">🖼️</button><button data-m="literature" aria-label="Literature" title="Literature">📚</button><button id="bbWheel" aria-label="Spin the wheel" title="Spin the wheel">🎡</button><button id="bbMute" aria-label="Sound">🔊</button><button id="bbExit" aria-label="Exit big screen" title="Exit big screen" class="x">✕</button></div>
 <div class="modal" id="modal" hidden></div>
 <div id="printArea"></div>
 
@@ -582,6 +600,32 @@ const ART={
     return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c[0]}" stroke="${c[1]}" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="#fff" opacity=".85"/><g transform="translate(18 18) scale(.64)">${ART[art]().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></svg>`;}
 };
 
+
+/* =====================================================================
+   VOCABULARY BANK – 130+ nouns in 9 themes. Each Grammar topic draws on
+   different themes, so every topic introduces fresh words.
+   token = word + emoji   (* = needs -es)    Add words here any time!
+   ===================================================================== */
+const THEMES={animals:{em:'🐾',name:'Animals'},food:{em:'🍎',name:'Food'},toys:{em:'🧸',name:'Toys'},school:{em:'🎒',name:'School'},home:{em:'🏠',name:'Home'},clothes:{em:'👕',name:'Clothes'},body:{em:'🧍',name:'Body'},nature:{em:'🌳',name:'Nature'},transport:{em:'🚗',name:'Transport'}};
+const THEME_OF={cat:'animals',fox:'animals',apple:'food',star:'nature',ball:'toys',hat:'clothes',cup:'home',bus:'transport',box:'home',dish:'home'};
+const TOPIC_THEMES={plural:['animals','food'],these:['school','home','body'],isnot:['transport','nature','toys','clothes']};
+const BANK={
+  animals:'dog🐶 pig🐷 cow🐮 hen🐔 duck🦆 frog🐸 bird🐦 bee🐝 ant🐜 horse🐴 lion🦁 tiger🐯 bear🐻 monkey🐵 rabbit🐰 snake🐍 turtle🐢 elephant🐘 penguin🐧 bat🦇 whale🐳 snail🐌 panda🐼 zebra🦓 spider🕷️ goat🐐',
+  food:'banana🍌 grape🍇 orange🍊 lemon🍋 pear🍐 carrot🥕 egg🥚 cake🍰 cookie🍪 pizza🍕 melon🍈 peach🍑* sandwich🥪* potato🥔* tomato🍅*',
+  toys:'kite🪁 drum🥁 robot🤖 doll🪆 balloon🎈 block🧱 puzzle🧩 guitar🎸 gift🎁 bell🔔 trumpet🎺',
+  school:'book📖 pencil✏️ pen🖊️ bag🎒 ruler📏 crayon🖍️ computer💻 globe🌍 map🗺️ flag🚩 notebook📓 brush🖌️*',
+  home:'bed🛏️ chair🪑 door🚪 key🔑 phone📱 clock🕒 candle🕯️ spoon🥄 fork🍴 bowl🥣 umbrella☂️ toothbrush🪥* glass🥛*',
+  clothes:'shoe👟 sock🧦 shirt👕 coat🧥 glove🧤 cap🧢 boot🥾 crown👑 ring💍 dress👗* watch⌚*',
+  body:'eye👁️ ear👂 nose👃 hand✋ leg🦵 arm💪 mouth👄',
+  nature:'sun☀️ moon🌙 tree🌳 flower🌸 leaf🍃 cloud☁️ mountain⛰️ rainbow🌈 shell🐚 rock🪨 plant🌱 wave🌊 island🏝️',
+  transport:'car🚗 bike🚲 truck🚚 train🚂 plane✈️ boat⛵ rocket🚀 taxi🚕 helicopter🚁 ship🚢 tractor🚜 ambulance🚑'
+};
+const emojiSvg=em=>`<svg viewBox="0 0 100 100"><text x="50" y="76" font-size="76" text-anchor="middle" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${em}</text></svg>`;
+LESSON.words.forEach(w=>w.theme=THEME_OF[w.art]);
+for(const [theme,str] of Object.entries(BANK))str.split(/\s+/).forEach(tok=>{const m=tok.match(/^([a-z]+)(.+?)(\*)?$/u);if(!m)return;
+  const one=m[1],em=m[2],es=!!m[3],art='e_'+one;ART[art]=()=>emojiSvg(em);
+  LESSON.words.push({art,one,many:one+(es?'es':'s'),ending:es?'es':'s',theme,wrong:es?[one+'s',one+'ies']:[one+'es',one+'ses']})});
+
 /* =====================================================================
    STATE, SETTINGS, STORAGE
    ===================================================================== */
@@ -589,14 +633,21 @@ const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySe
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem('wise1_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wise1_'+k,JSON.stringify(v))}catch(e){}}};
-const settings=Object.assign({rate:.8,rounds:6,timer:false,big:false,words:LESSON.words.map(w=>w.art)},LS.get('settings',{}));
-const saveSettings=()=>LS.set('settings',settings);
+const settings=Object.assign({rate:.8,rounds:6,timer:false,big:false,themes:Object.keys(THEMES)},LS.get('settings',{}));
+const saveSettings=()=>LS.set('settings',{...settings,big:false});
 let T=null,curSteps;
 const state={step:0,mod:'grammar',stars:0,gStars:0,muted:false,awarded:{},teams:null,active:0};
 const STEPS=[{id:'learn',icon:'💡',name:'Learn'},{id:'sort',icon:'🧺',name:'Sort'},{id:'play',icon:'✨',name:'Machine'},{id:'listen',icon:'👂',name:'Listen'},{id:'match',icon:'🃏',name:'Match'},{id:'fix',icon:'🔎',name:'Spot'},{id:'move',icon:'🕺',name:'Move'},{id:'reward',icon:'🏆',name:'Reward'}];
 const N=()=>settings.rounds;
 const maxG=()=>T?T.max():N()*4+4+1;          // sort+machine+listen+spot rounds, 4 match pairs, 1 move
-const active=()=>{const w=LESSON.words.filter(w=>settings.words.includes(w.art));return w.length>=4?w:LESSON.words};
+const poolFor=tid=>{const th=TOPIC_THEMES[tid]||Object.keys(THEMES);let w=LESSON.words.filter(x=>th.includes(x.theme)&&settings.themes.includes(x.theme));if(w.length<6)w=LESSON.words.filter(x=>th.includes(x.theme));if(w.length<6)w=LESSON.words;return w};
+const active=()=>poolFor(T?T.id:'plural');
+const learnSets={};
+function rollLearn(tid){let v;
+  if(tid==='present'){const es=shuffle(VERBS.filter(x=>x.es)).slice(0,1);v=shuffle([...es,...shuffle(VERBS.filter(x=>!x.es)).slice(0,5)])}
+  else{const pool=poolFor(tid),es=shuffle(pool.filter(w=>w.ending==='es')).slice(0,2),ss=shuffle(pool.filter(w=>w.ending==='s')).slice(0,6-es.length);v=shuffle([...es,...ss])}
+  return learnSets[tid]=v}
+const learnOf=tid=>learnSets[tid]||rollLearn(tid);
 function pickWords(n){let p=[];while(p.length<n)p.push(...shuffle(active()));return p.slice(0,n)}
 const wordOf=(w,many)=>many?w.many:w.one;
 const group=(art,n,popFrom=-1)=>`<div class="group">`+Array.from({length:n},(_,i)=>`<span class="obj ${popFrom>=0&&i>=popFrom?'popin':''}" style="--i:${i}">${ART[art]()}</span>`).join('')+`</div>`;
@@ -620,7 +671,7 @@ function pickVoice(){const vs=speechSynthesis.getVoices?speechSynthesis.getVoice
 const HAS_TTS='speechSynthesis' in window;
 if(HAS_TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 function say(text,queue=false){if(state.muted||!HAS_TTS)return;if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=settings.rate;u.pitch=1.15;if(voice)u.voice=voice;speechSynthesis.speak(u)}
-function setMuted(m){state.muted=m;const b=$('#muteBtn');b.textContent=m?'🔇':'🔊';b.classList.toggle('off',m);if(m&&HAS_TTS)speechSynthesis.cancel();else SFX.pop()}
+function setMuted(m){state.muted=m;const b=$('#muteBtn');b.textContent=m?'🔇':'🔊';$('#bbMute').textContent=m?'🔇':'🔊';b.classList.toggle('off',m);if(m&&HAS_TTS)speechSynthesis.cancel();else SFX.pop()}
 const textHint=()=>state.muted||!HAS_TTS;
 
 /* =====================================================================
@@ -649,7 +700,7 @@ function startTimer(s=20){clearTimer();if(!settings.timer)return;const el=$('#ti
    STARS + TEAMS
    ===================================================================== */
 const TEAM_DEF=[{name:'Tigers',emoji:'🐯',color:'#ff9f43'},{name:'Frogs',emoji:'🐸',color:'#34c77b'},{name:'Bluebirds',emoji:'🐦',color:'#3fa3ff'},{name:'Bunnies',emoji:'🐰',color:'#ff6fae'}];
-function bumpStars(){$('#starNum').textContent=state.stars;const sc=$('#starcount');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}
+function bumpStars(){$('#starNum').textContent=state.stars;$('#bbStars').textContent=state.stars;const sc=$('#starcount');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump')}
 /* key: unique per round so a star can only be earned once per game session */
 function award(key,src,cat='g'){
   if(state.awarded[key])return false;state.awarded[key]=1;
@@ -691,21 +742,31 @@ $('#tSettings').onclick=()=>{
    <div class="row"><label for="sRate">Voice speed</label><select id="sRate"><option value="0.6">🐢 Slow</option><option value="0.8">🙂 Normal</option><option value="1">🐇 Fast</option></select></div>
    <div class="row"><label for="sRounds">Rounds per game</label><select id="sRounds"><option>4</option><option>6</option><option>8</option></select></div>
    <div class="row"><label>Round timer</label><label class="chk"><input type="checkbox" id="sTimer"> 20-second timer (no penalty)</label></div>
-   <div class="row"><label>Words to practise</label></div>
-   <div class="row" id="sWords">${LESSON.words.map(w=>`<label class="chk"><input type="checkbox" value="${w.art}" ${settings.words.includes(w.art)?'checked':''}>${ART[w.art]()}${w.one}</label>`).join('')}</div>
-   <div class="note">At least 4 words must stay ticked. Changes apply to the next game you start. Settings are saved on this computer.</div>
+   <div class="row"><label>Word groups</label></div>
+   <div class="row" id="sThemes">${Object.entries(THEMES).map(([k,t])=>`<label class="chk"><input type="checkbox" value="${k}" ${settings.themes.includes(k)?'checked':''}>${t.em} ${t.name}</label>`).join('')}</div>
+   <div class="note">Each topic uses its own word groups. Keep at least 2 groups ticked. Changes apply to the next game you start. Settings are saved on this computer.</div>
    <div class="row"><button class="bigbtn small pink" id="sReset">🗑️ Reset stars, stickers &amp; teams</button></div>`);
   $('#sRate').value=String(settings.rate);$('#sRounds').value=String(settings.rounds);$('#sTimer').checked=settings.timer;
   $('#sRate').onchange=e=>{settings.rate=+e.target.value;saveSettings();say('Hello! This is how I sound.')};
   $('#sRounds').onchange=e=>{settings.rounds=+e.target.value;saveSettings();updateMaxLabels()};
   $('#sTimer').onchange=e=>{settings.timer=e.target.checked;saveSettings();if(!settings.timer)clearTimer()};
-  $('#sWords').onchange=e=>{const v=$$('#sWords input:checked').map(i=>i.value);if(v.length<4){e.target.checked=true;toast('Keep at least 4 words!');return}settings.words=v;saveSettings();buildDict()};
+  $('#sThemes').onchange=e=>{const v=$$('#sThemes input:checked').map(i=>i.value);if(v.length<2){e.target.checked=true;toast('Keep at least 2 groups!');return}settings.themes=v;saveSettings();Object.keys(learnSets).forEach(k=>delete learnSets[k]);buildDict()};
   $('#sReset').onclick=()=>{if(confirm('Reset all stars, stickers and teams on this computer?')){LS.set('stickers',[]);LS.set('totalStars',0);resetGame();state.teams=null;renderTeams();toast('All reset ✔');closeModal()}}};
 function updateMaxLabels(){}
 
 /* ---- Big screen ---- */
-function setBig(b){settings.big=b;document.body.classList.toggle('big',b);$('#tBig').classList.toggle('on',b);saveSettings()}
-$('#tBig').onclick=()=>setBig(!settings.big);
+function fitBig(){document.body.style.setProperty('--bz',Math.max(1,Math.min(1.8,innerWidth/1100)).toFixed(2))}
+function setBig(b){document.body.classList.toggle('big',b);$('#tBig').classList.toggle('on',b);settings.big=b;
+  if(b){fitBig();const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq&&!document.fullscreenElement){try{const r=rq.call(el);if(r&&r.catch)r.catch(()=>{})}catch(e){}}}
+  else{const ex=document.exitFullscreen||document.webkitExitFullscreen;if(document.fullscreenElement&&ex){try{ex.call(document)}catch(e){}}}
+  scrollTo(0,0)}
+$('#tBig').onclick=()=>setBig(!document.body.classList.contains('big'));
+addEventListener('resize',()=>{if(document.body.classList.contains('big'))fitBig()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('big'))setBig(false)});
+$('#bbExit').onclick=()=>setBig(false);
+$('#bbMute').onclick=()=>setMuted(!state.muted);
+$('#bbWheel').onclick=()=>$('#tWheel').click();
+$$('#bigbar [data-m]').forEach(b=>b.onclick=()=>{setModule(b.dataset.m);if(b.dataset.m==='grammar')showHome()});
 
 /* ---- Spin the wheel ---- */
 $('#tWheel').onclick=()=>{
@@ -718,7 +779,7 @@ $('#tWheel').onclick=()=>{
   const cvs=$('#wheel'),c=cvs.getContext('2d'),COLS=['#ff6fae','#ffd23f','#3fa3ff','#34c77b','#9b6bff','#ff9f43'];
   let angle=0,spinning=false,segs=[];
   const build=()=>{$$('#wsrc .pill').forEach(p=>p.classList.toggle('on',p.dataset.s===src));$('#wnames').hidden=src!=='names';
-    if(src==='words')segs=active().map(w=>({t:w.one,w}));
+    if(src==='words')segs=shuffle(active()).slice(0,10).map(w=>({t:w.one,w}));
     else if(src==='teams')segs=(state.teams||TEAM_DEF.slice(0,2)).map(t=>({t:t.emoji+' '+t.name}));
     else{const v=($('#wta').value||'').split('\n').map(s=>s.trim()).filter(Boolean);segs=(v.length?v:['Add names','above ☝️']).map(t=>({t}))}
     $('#wresult').textContent='';draw()};
@@ -742,22 +803,56 @@ function stickerBook(){const st=LS.get('stickers',[]);
   $('#bkCert').onclick=certModal}
 $('#tStickers').onclick=stickerBook;
 
-/* ---- Printables ---- */
+/* ---- Printables: 3 sheets per topic, 10 questions each ---- */
 const SHEET_NAME=`<div class="meta"><div>Name: <span></span></div><div>Date: <span style="min-width:120px"></span></div></div>`;
-function sheetCircle(){const ws=pickWords(8),many=shuffle([...Array(8)].map((_,i)=>i<4));
-  return `<div class="sheet outline"><h1>✏️ Circle the right word</h1><div>Look at the picture. Circle the correct word!</div>${SHEET_NAME}<div class="pgrid">${ws.map((w,i)=>`<div class="pitem">${group(w.art,many[i]?3:1)}<div class="words">${shuffle([`<span>${w.one}</span>`,`<span>${w.many}</span>`]).join('')}</div></div>`).join('')}</div></div>`}
-function sheetMatch(){const ws=pickWords(6),pics=ws.map((w,i)=>({w,many:i%2===0})),words=shuffle(pics);
-  return `<div class="sheet outline"><h1>🔗 Match the picture to the word</h1><div>Draw a line from each picture to its word.</div>${SHEET_NAME}${pics.map((p,i)=>`<div class="mrow"><div class="pic">${group(p.w.art,p.many?3:1)}</div><div class="wd">${wordOf(words[i].w,words[i].many)}</div></div>`).join('')}</div>`}
-function sheetColour(){const ws=pickWords(4);
-  return `<div class="sheet outline"><h1>🖍️ Colour &amp; write</h1><div>Colour the pictures. Then write the word!</div>${SHEET_NAME}${ws.map(w=>`<div class="pitem" style="margin-bottom:10px;text-align:left;--sz:64px;display:flex;align-items:center;justify-content:space-around;gap:10px"><div>${group(w.art,1)}<div class="writeline">1 <u></u></div></div><div>${group(w.art,3)}<div class="writeline">3 <u></u></div></div></div>`).join('')}<div style="margin-top:8px;font-family:var(--font-head);font-size:22px">Remember: add <b>s</b> to most words. Add <b>es</b> to words ending in s, x, sh, ch.</div></div>`}
-function sheetCert(name){const total=state.gStars||LS.get('totalStars',0);
-  return `<div class="sheet"><div class="cert"><div style="font-size:70px">🏆</div><h1>Super Star!</h1><div style="font-size:26px;font-family:var(--font-head)">This certificate is for</div><div class="nm">${esc(name)||'&nbsp;'}</div><div style="font-size:26px;font-family:var(--font-head)">for learning singular and plurals in Wise 1 English!</div><div class="stars">⭐⭐⭐⭐⭐</div></div></div>`}
+const PN=10;
+const TOPIC_NAMES={plural:'One & Many',these:'This is / These are',present:'I cook · She cooks',isnot:'This is · This is not'};
+const sheet=(icon,title,instr,body)=>`<div class="sheet outline"><h1>${icon} ${title}</h1><div>${instr}</div>${SHEET_NAME}${body}</div>`;
+const optSpans=a=>`<div class="words">${shuffle(a).map(x=>`<span>${x}</span>`).join('')}</div>`;
+const tickBox='<div class="tick"><span>✔</span><span>✘</span></div>';
+const alt=n=>shuffle(Array.from({length:n},(_,i)=>i%2===0));
+const SHEETS={
+ plural:[
+  {label:'✏️ Circle the word',build(){const ws=cycle(poolFor('plural'),PN),m=alt(PN);
+    return sheet('✏️','Circle the right word','Look at the picture. Circle the correct word!',`<div class="pgrid">${ws.map((w,i)=>`<div class="pitem">${group(w.art,m[i]?3:1)}${optSpans([w.one,w.many])}</div>`).join('')}</div>`)}},
+  {label:'🖊️ Write the plural',build(){const ws=cycle(poolFor('plural'),PN);
+    return sheet('🖊️','Write the plural','Look at 1 and many. Write the word for many. Remember: +s or +es!',`<div class="pgrid">${ws.map(w=>`<div class="pitem"><div class="pair">${group(w.art,1)}<b>→</b>${group(w.art,3)}</div><div class="writeline">1 ${w.one} → 3 <u></u></div></div>`).join('')}</div><div class="rulebox">Add <b>s</b> to most words. Add <b>es</b> to words ending in s, x, sh, ch, o.</div>`)}},
+  {label:'🔗 Match',build(){const ws=cycle(poolFor('plural'),PN),pics=ws.map((w,i)=>({w,many:i%2===0})),words=shuffle(pics);
+    return sheet('🔗','Match the picture to the word','Draw a line from each picture to its word.',pics.map((p,i)=>`<div class="mrow"><div class="pic">${group(p.w.art,p.many?3:1)}</div><div class="wd">${wordOf(words[i].w,words[i].many)}</div></div>`).join(''))}}],
+ these:[
+  {label:'✏️ Circle This is / These are',build(){const ws=cycle(poolFor('these'),PN),m=alt(PN);
+    return sheet('✏️','This is… or These are…?','Look at the picture. Circle the correct words!',`<div class="pgrid">${ws.map((w,i)=>`<div class="pitem">${group(w.art,m[i]?3:1)}${optSpans(['This is','These are'])}<div class="sent">… ${m[i]?w.many:nameOf(w)}.</div></div>`).join('')}</div>`)}},
+  {label:'🖊️ Write the sentence',build(){const ws=cycle(poolFor('these'),PN),m=alt(PN);
+    return sheet('🖊️','Write the sentence','Write <b>This is</b> or <b>These are</b> on the line.',`<div class="pgrid">${ws.map((w,i)=>`<div class="pitem">${group(w.art,m[i]?3:1)}<div class="sent"><u class="wide"></u> ${m[i]?w.many:nameOf(w)}.</div></div>`).join('')}</div>`)}},
+  {label:'🔗 Match the sentence',build(){const ws=cycle(poolFor('these'),PN),it=ws.map((w,i)=>({w,many:i%2===0})),sents=shuffle(it);
+    return sheet('🔗','Match the picture to the sentence','Draw a line from each picture to its sentence.',it.map((p,i)=>`<div class="mrow"><div class="pic">${group(p.w.art,p.many?3:1)}</div><div class="wd" style="font-size:26px">${sents[i].many?'These are '+sents[i].w.many:'This is '+nameOf(sents[i].w)}.</div></div>`).join(''))}}],
+ present:[
+  {label:'✏️ Circle the verb',build(){const it=pickSV(PN);
+    return sheet('✏️','Circle the right verb','Look at the picture. Circle the correct verb!',`<div class="pgrid">${it.map(({s,v})=>`<div class="pitem">${kscene(s,v)}<div class="sent">${s.s} ${shuffle([v.v,v.s]).map(x=>`<span class="ch">${x}</span>`).join('')} ${v.obj}.</div></div>`).join('')}</div><div class="rulebox"><b>I · you · we · they</b> → cook &nbsp;&nbsp; <b>he · she · names</b> → cook<b>s</b></div>`)}},
+  {label:'🖊️ Write the verb',build(){const it=pickSV(PN);
+    return sheet('🖊️','Write the verb','Write the verb in the right form. Does it need an <b>s</b>?',`<div class="pgrid">${it.map(({s,v})=>`<div class="pitem">${kscene(s,v)}<div class="sent">${s.s} <u class="wide"></u> (${v.v}) ${v.obj}.</div></div>`).join('')}</div>`)}},
+  {label:'✔✘ Right or wrong?',build(){const it=pickSV(PN),g=alt(PN);
+    return sheet('✔✘','Right or wrong?','Is the sentence right? Circle ✔ or ✘. If it is wrong, write it correctly on the back!',`<div class="pgrid">${it.map(({s,v},i)=>`<div class="pitem">${kscene(s,v)}<div class="sent">${s.s} ${g[i]?vForm(s,v):(s.third?v.v:v.s)} ${v.obj}.</div>${tickBox}</div>`).join('')}</div>`)}}],
+ isnot:[
+  {label:'✏️ Circle is / is not',build(){const it=objPair(PN);
+    return sheet('✏️','is or is not?','Look at the picture. Circle <b>is</b> or <b>is not</b>.',`<div class="pgrid">${it.map(({w,o},i)=>{const pos=i%2===0;return `<div class="pitem">${group(w.art,1)}<div class="sent">This ${shuffle(['is','is not']).map(x=>`<span class="ch">${x}</span>`).join('')} ${nameOf(pos?w:o)}.</div></div>`}).join('')}</div>`)}},
+  {label:'✔✘ Right or wrong?',build(){const it=objPair(PN),m=alt(PN),p=alt(PN);
+    return sheet('✔✘','Right or wrong?','Is the sentence right? Circle ✔ or ✘.',`<div class="pgrid">${it.map(({w,o},i)=>`<div class="pitem">${group(w.art,1)}<div class="sent">${sentIs(m[i]?w:o,p[i])}</div>${tickBox}</div>`).join('')}</div>`)}},
+  {label:'🖊️ Write the word',build(){const it=objPair(PN);
+    return sheet('🖊️','Write the word','Look at the picture. Write the word on the line. A ✖ means <b>not</b>!',`<div class="pgrid">${it.map(({w},i)=>{const pos=i%2===0;return `<div class="pitem">${pos?group(w.art,1):crossed(group(w.art,1))}<div class="sent">This is ${pos?'':'not '}${/^[aeiou]/.test(w.one)?'an':'a'} <u class="wide"></u>.</div></div>`}).join('')}</div>`)}}]
+};
+function sheetCert(name){
+  return `<div class="sheet"><div class="cert"><div style="font-size:70px">🏆</div><h1>Super Star!</h1><div style="font-size:26px;font-family:var(--font-head)">This certificate is for</div><div class="nm">${esc(name)||'&nbsp;'}</div><div style="font-size:26px;font-family:var(--font-head)">for great work in Wise 1 English!</div><div class="stars">⭐⭐⭐⭐⭐</div></div></div>`}
 function doPrint(html){const pa=$('#printArea');pa.innerHTML=html;closeModal();setTimeout(()=>{try{window.print()}catch(e){}},250)}
-$('#tPrint').onclick=()=>{openModal('🖨️ Worksheets',`<div class="note">Black &amp; white pages for printing. New words every time you press!</div>
-  <div class="row"><button class="bigbtn small" data-w="circle">✏️ Circle the word</button><button class="bigbtn small alt" data-w="match">🔗 Match</button><button class="bigbtn small pink" data-w="colour">🖍️ Colour &amp; write</button></div>
-  <div class="row"><button class="bigbtn small" style="background:var(--purple);box-shadow:0 5px 0 #7a4fd6" data-w="all">📚 All 3 worksheets</button><button class="bigbtn small" style="background:var(--orange);box-shadow:0 5px 0 #d97a1a" data-w="cert">🎓 Certificate</button></div>`);
-  $('#mbody').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='cert')return certModal();
-    doPrint(w==='all'?sheetCircle()+sheetMatch()+sheetColour():w==='circle'?sheetCircle():w==='match'?sheetMatch():sheetColour())}};
+$('#tPrint').onclick=()=>{let tid=T?T.id:'plural';
+  openModal('🖨️ Worksheets',`<div class="note">Pick a topic. Each sheet has <b>10 questions</b> with new words every time. Black &amp; white for printing.</div>
+   <div class="opt-big" id="ptop">${Object.entries(TOPIC_NAMES).map(([k,n])=>`<button class="pill" data-t="${k}">${n}</button>`).join('')}</div><div class="row" id="pbtns"></div>`);
+  const draw=()=>{$$('#ptop .pill').forEach(p=>p.classList.toggle('on',p.dataset.t===tid));
+    $('#pbtns').innerHTML=SHEETS[tid].map((s,i)=>`<button class="bigbtn small ${['','alt','pink'][i]}" data-w="${i}">${s.label}</button>`).join('')+`<button class="bigbtn small" style="background:var(--purple);box-shadow:0 5px 0 #7a4fd6" data-w="all">📚 All 3 sheets</button><button class="bigbtn small" style="background:var(--orange);box-shadow:0 5px 0 #d97a1a" data-w="cert">🎓 Certificate</button>`};
+  draw();
+  $('#mbody').onclick=e=>{const t=e.target.closest('#ptop .pill');if(t){tid=t.dataset.t;draw();return}
+    const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='cert')return certModal();
+    doPrint(w==='all'?SHEETS[tid].map(s=>s.build()).join(''):SHEETS[tid][+w].build())}};
 function certModal(){openModal('🎓 Certificate',`<div class="row"><label for="cn">Child's name</label><input type="text" id="cn" maxlength="24" placeholder="Type a name"></div><div class="center"><button class="bigbtn" id="cgo">🖨️ Print</button></div>`);
   $('#cgo').onclick=()=>doPrint(sheetCert($('#cn').value.trim()))}
 
@@ -788,11 +883,11 @@ const showNext=(sel)=>{const b=$(sel);b.hidden=false;b.classList.remove('hidden'
 /* =====================================================================
    1. LEARN
    ===================================================================== */
-function buildLearn(){const ws=LESSON.words.filter(w=>LESSON.learnWords.includes(w.one));
+function buildLearn(){const ws=learnOf('plural');
   $('#learnCards').innerHTML=ws.map(w=>`<div class="lcard ${w.ending==='es'?'es':''}" tabindex="0" role="button" data-a="${w.art}" aria-label="${w.one}, tap to see many"><div class="tag">+${w.ending}</div><div class="scene"></div><div class="label"></div><div class="hint">👆 tap me</div></div>`).join('');
   $$('.lcard').forEach(c=>{paintCard(c,false,false);c.onclick=()=>toggleCard(c);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCard(c)}}})}
 const wByArt=a=>LESSON.words.find(w=>w.art===a);
-function paintCard(c,many,anim){const w=wByArt(c.dataset.a);$('.scene',c).innerHTML=group(w.art,many?2:1,anim?1:-1);$('.label',c).innerHTML=`<span class="num">${many?2:1}</span>${wordHTML(w,many,anim)}`;$('.hint',c).textContent=many?'👆 tap to start again':'👆 tap me';c.classList.toggle('many',many)}
+function paintCard(c,many,anim){const w=wByArt(c.dataset.a);$('.scene',c).innerHTML=group(w.art,many?2:1,anim?1:-1);$('.label',c).innerHTML=`<span class="num">${many?2:1}</span>${wordHTML(w,many,anim)}`;$('.hint',c).textContent=many?'👆 tap to start again':'👆 tap me';c.classList.toggle('many',many);$('.label',c).style.fontSize=w.many.length>8?'28px':''}
 function toggleCard(c){const w=wByArt(c.dataset.a),many=!c.classList.contains('many');paintCard(c,many,many);
   if(many){SFX.pop();$('#learnBubble').innerHTML=`${w.one} + <b class="${w.ending==='es'?'es':''}">${w.ending}</b> = <b class="${w.ending==='es'?'es':''}">${w.many}</b>!`;say(`One ${w.one}.`);say(`Many ${w.many}!`,true);burstAt(c,18,.5)}
   else{SFX.tap();say(`One ${w.one}.`)}}
@@ -949,14 +1044,18 @@ $('#rewardBook').onclick=stickerBook;$('#rewardCert').onclick=certModal;
 /* =====================================================================
    PICTURE DICTIONARY
    ===================================================================== */
-let dictN=1;
-function buildDict(){const ws=[...active()].sort((a,b)=>a.one.localeCompare(b.one));
-  $('#dgrid').innerHTML=ws.map(w=>`<div class="dcard ${w.ending==='es'?'es':''}" tabindex="0" role="button" data-a="${w.art}" aria-label="${w.one}"><div class="let">${w.one[0].toUpperCase()}</div>${group(w.art,dictN)}<div class="nm">${wordOf(w,dictN>1)}</div></div>`).join('');
+let dictN=1,dictTheme='all';
+const dictWords=()=>{let w=LESSON.words.filter(x=>(dictTheme==='all'||x.theme===dictTheme)&&settings.themes.includes(x.theme));return w.length?w:LESSON.words};
+function buildDict(){const en=LESSON.words.filter(x=>settings.themes.includes(x.theme));
+  $('#dictChips').innerHTML=`<button class="pill ${dictTheme==='all'?'on':''}" data-t="all">⭐ All (${en.length})</button>`+Object.entries(THEMES).filter(([k])=>settings.themes.includes(k)).map(([k,t])=>`<button class="pill ${dictTheme===k?'on':''}" data-t="${k}">${t.em} ${t.name} (${LESSON.words.filter(x=>x.theme===k).length})</button>`).join('');
+  const ws=[...dictWords()].sort((a,b)=>a.one.localeCompare(b.one));
+  $('#dgrid').innerHTML=ws.map(w=>`<div class="dcard ${w.ending==='es'?'es':''}" tabindex="0" role="button" data-a="${w.art}" aria-label="${w.one}"><div class="let">${w.one[0].toUpperCase()}</div>${group(w.art,dictN)}<div class="nm" style="${w.many.length>8?'font-size:24px':''}">${wordOf(w,dictN>1)}</div></div>`).join('');
   $$('.dcard').forEach(c=>{const act=()=>{const w=wByArt(c.dataset.a),many=dictN>1,word=wordOf(w,many);SFX.pop();hop(c);c.classList.remove('wob');void c.offsetWidth;c.classList.add('wob');say(`${word}. ${word.split('').join('. ')}. ${word}.`)};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}})}
+$('#dictChips').onclick=e=>{const b=e.target.closest('.pill');if(!b)return;dictTheme=b.dataset.t;buildDict();SFX.tap()};
 $('#dictToggle').onclick=e=>{const b=e.target.closest('button');if(!b)return;dictN=+b.dataset.m;$$('#dictToggle button').forEach(x=>x.classList.toggle('on',x===b));buildDict();SFX.tap()};
 let dg={rounds:[],i:0,missed:false,done:false};
 $('#dictGameBtn').onclick=()=>{const g=$('#dictGame');if(!g.hidden){g.hidden=true;$('#dgrid').hidden=false;return}
-  dg={rounds:pickWords(N()),i:0,missed:false,done:false};$('#dgrid').hidden=true;g.hidden=false;showDictQ()};
+  dg={rounds:cycle(dictWords(),N()),i:0,missed:false,done:false};$('#dgrid').hidden=true;g.hidden=false;showDictQ()};
 function showDictQ(){const w=dg.rounds[dg.i],g=$('#dictGame');dg.missed=false;dg.done=false;
   const L=w.one[0].toUpperCase(),pool=shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==L)).slice(0,2),opts=shuffle([L,...pool]);
   g.innerHTML=`<div class="hudline"><div class="bubble">What is the FIRST letter? 🔤</div><div class="dots" id="dgDots">${dg.rounds.map((_,k)=>`<span class="${k===dg.i?'now':''}"></span>`).join('')}</div></div>
@@ -1000,7 +1099,7 @@ const cycle=(arr,n)=>{let p=[];while(p.length<n)p.push(...shuffle(arr));return p
 const crossed=h=>`<div class="crossed">${h}<span class="xmark">✖</span></div>`;
 
 /* ---- kids (cartoon people for the Simple Present topic) ---- */
-const KIDS={pam:{hair:'#7a4a1e',shirt:'#ff6fae',girl:1},anna:{hair:'#ffcf4a',shirt:'#9b6bff',girl:1},ben:{hair:'#3b2f63',shirt:'#3fa3ff'},sam:{hair:'#e8702a',shirt:'#34c77b'}};
+const KIDS={pam:{hair:'#7a4a1e',shirt:'#ff6fae',girl:1},anna:{hair:'#ffcf4a',shirt:'#9b6bff',girl:1},ben:{hair:'#3b2f63',shirt:'#3fa3ff'},sam:{hair:'#e8702a',shirt:'#34c77b'},mia:{hair:'#2b2b2b',shirt:'#ff9f43',girl:1},zoe:{hair:'#b5651d',shirt:'#2bb5b0',girl:1},raj:{hair:'#2b2b2b',shirt:'#e85a5a'},leo:{hair:'#c68642',shirt:'#f5a800'}};
 const PROPS={
   cook:`<path d="M34 24 Q28 6 42 8 Q50 -1 58 8 Q72 6 66 24Z" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="35" y="21" width="30" height="6" rx="2" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="28" y="76" width="44" height="20" rx="5" fill="#8a8fa8"/><rect x="22" y="79" width="8" height="5" rx="2" fill="#6b708c"/><rect x="70" y="79" width="8" height="5" rx="2" fill="#6b708c"/><path d="M40 70 Q36 62 42 57M54 70 Q50 62 56 57" stroke="#fff" stroke-width="3" fill="none" opacity=".85" stroke-linecap="round"/>`,
   play:`<circle cx="76" cy="80" r="14" fill="#ff5a5f" stroke="#fff" stroke-width="3"/><path d="M63 78 Q76 69 89 78M63 84 Q76 93 89 84" stroke="#fff" stroke-width="3" fill="none"/><path d="M8 70 l8 4M8 80 l10 0M10 90 l8 -4" stroke="#b9b2d0" stroke-width="3" stroke-linecap="round"/>`,
@@ -1015,15 +1114,17 @@ function kidSvg(k,verb){const K=KIDS[k];
    <circle cx="43" cy="39" r="2.7" fill="#3b2f63"/><circle cx="57" cy="39" r="2.7" fill="#3b2f63"/>
    ${verb==='sing'?'<ellipse cx="50" cy="49" rx="4.5" ry="5.5" fill="#c0392b"/>':'<path d="M43 47 Q50 54 57 47" fill="none" stroke="#3b2f63" stroke-width="3" stroke-linecap="round"/>'}
    <circle cx="37" cy="46" r="3.5" fill="#ff8fa8" opacity=".6"/><circle cx="63" cy="46" r="3.5" fill="#ff8fa8" opacity=".6"/>
-   <path d="M26 72 Q16 84 34 88M74 72 Q84 84 66 88" fill="none" stroke="#ffd9b3" stroke-width="7" stroke-linecap="round"/>${PROPS[verb]||''}</svg>`}
-const SUBJ=[{s:'I'},{s:'You'},{s:'We',n:2},{s:'They',n:2},{s:'He',third:1,g:'b'},{s:'She',third:1,g:'g'},{s:'Pam',third:1,k:'pam'},{s:'Anna',third:1,k:'anna'},{s:'Ben',third:1,k:'ben'},{s:'Sam',third:1,k:'sam'}];
+   <path d="M26 72 Q16 84 34 88M74 72 Q84 84 66 88" fill="none" stroke="#ffd9b3" stroke-width="7" stroke-linecap="round"/>${PROPS[verb]||(VEM[verb]?`<text x="76" y="90" font-size="34" text-anchor="middle" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${VEM[verb]}</text>`:'')}</svg>`}
+const SUBJ=[{s:'I'},{s:'You'},{s:'We',n:2},{s:'They',n:2},{s:'He',third:1,g:'b'},{s:'She',third:1,g:'g'},{s:'Pam',third:1,k:'pam'},{s:'Anna',third:1,k:'anna'},{s:'Ben',third:1,k:'ben'},{s:'Sam',third:1,k:'sam'},{s:'Mia',third:1,k:'mia'},{s:'Zoe',third:1,k:'zoe'},{s:'Raj',third:1,k:'raj'},{s:'Leo',third:1,k:'leo'}];
 const NAMED=SUBJ.filter(s=>s.k);
-const VERBS=[{id:'cook',v:'cook',s:'cooks',obj:'soup'},{id:'play',v:'play',s:'plays',obj:'ball'},{id:'read',v:'read',s:'reads',obj:'a book'},{id:'sing',v:'sing',s:'sings',obj:'songs'},{id:'paint',v:'paint',s:'paints',obj:'pictures'},{id:'wash',v:'wash',s:'washes',obj:'dishes',es:1}];
+const VERBS=[{id:'cook',v:'cook',s:'cooks',obj:'soup'},{id:'play',v:'play',s:'plays',obj:'ball'},{id:'read',v:'read',s:'reads',obj:'a book'},{id:'sing',v:'sing',s:'sings',obj:'songs'},{id:'paint',v:'paint',s:'paints',obj:'pictures'},{id:'wash',v:'wash',s:'washes',obj:'dishes',es:1},
+  ...[['draw','a cat','✏️'],['write','letters','✍️'],['jump','high','🦘'],['run','fast','🏃'],['swim','well','🏊'],['dance','a lot','💃'],['eat','lunch','🍎'],['drink','milk','🥤'],['ride','a bike','🚲'],['climb','trees','🧗'],['watch','TV','📺',1],['brush','teeth','🪥',1],['catch','a ball','🥎',1],['kick','a ball','⚽'],['clap','hands','👏'],['open','the door','🚪'],['fix','toys','🔧',1]].map(([id,obj,em,es])=>({id,v:id,s:id+(es?'es':'s'),obj,em,es:es?1:0}))];
+const VEM=Object.fromEntries(VERBS.filter(v=>v.em).map(v=>[v.id,v.em]));
 const subjByName=n=>SUBJ.find(s=>s.s===n);
 const vForm=(s,v)=>s.third?v.s:v.v;
 const verbHTML=(s,v)=>s.third?`${v.v}<span class="end ${v.es?'es':''}">${v.es?'es':'s'}</span>`:v.v;
 const sentenceOf=(s,v)=>`${s.s} ${vForm(s,v)} ${v.obj}.`;
-function kidKeys(s){const n=s.n||1;const girls=['pam','anna'],boys=['ben','sam'];let pool=s.k?[s.k]:s.g==='g'?girls:s.g==='b'?boys:Object.keys(KIDS);
+function kidKeys(s){const n=s.n||1;const girls=['pam','anna','mia','zoe'],boys=['ben','sam','raj','leo'];let pool=s.k?[s.k]:s.g==='g'?girls:s.g==='b'?boys:Object.keys(KIDS);
   const first=s.k||pool[Math.floor(Math.random()*pool.length)];const keys=[first];if(n>1)keys.push(Object.keys(KIDS).filter(k=>k!==first)[Math.floor(Math.random()*3)]);return keys}
 function kscene(s,v,chip=true){const keys=kidKeys(s);return `<div class="kw"><div class="group">${keys.map((k,i)=>`<span class="obj" style="--i:${i}">${kidSvg(k,v.id)}</span>`).join('')}</div>${chip?`<div class="who">${s.s}</div>`:''}</div>`}
 const kmini=(s,v)=>kidSvg(kidKeys(s)[0],v.id);
@@ -1037,7 +1138,7 @@ const objPair=n=>pickWords(n).map(w=>({w,o:shuffle(active().filter(x=>x.art!==w.
 TOPICS.these={id:'these',title:'This is… / These are…',color:'#ff9f43',max:()=>N()*4+1,
   intro:'Tap a card: <b>This is</b> one. <b>These are</b> many!',speakIntro:'This is one thing. These are many things.',mascotSay:'This is a cat. These are cats!',
   rules:`<button class="rule s" data-say="This is a cat. This is for one."><b>This is a…</b>One thing<small>This is a <u>cat</u>.</small></button><button class="rule es" data-say="These are cats. These are for many."><b>These are…</b>Many things<small>These are <u>cats</u>.</small></button>`,
-  learnCards(box){const ws=LESSON.learnWords.map(a=>LESSON.words.find(w=>w.one===a));
+  learnCards(box){const ws=learnOf(T.id);
     box.innerHTML=ws.map(w=>`<div class="lcard" tabindex="0" role="button" data-a="${w.art}"><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap me</div></div>`).join('');
     $$('#tCards .lcard').forEach(c=>{const w=wByArt(c.dataset.a);let many=false;
       const paint=an_=>{$('.scene',c).innerHTML=group(w.art,many?3:1,an_&&many?1:-1);$('.label',c).innerHTML=many?`${hl('These are','b')} ${w.many}.`:`${hl('This is')} ${nameOf(w)}.`;c.classList.toggle('es',many);c.classList.toggle('many',many);$('.hint',c).textContent=many?'👆 tap to go back':'👆 tap me'};
@@ -1066,8 +1167,8 @@ TOPICS.present={id:'present',title:'I cook · She cooks',color:'#34c77b',max:()=
   intro:'Tap a card to meet a new friend. Watch the verb! 👀',speakIntro:'I cook. You cook. She cooks. He cooks. Pam cooks.',mascotSay:'I cook. She cooks. Watch the s!',
   rules:`<button class="rule s" data-say="I, you, we, they. No S! I cook. You cook. We cook. They cook."><b>I · You · We · They</b>verb stays the same<small>I <u>cook</u>. We <u>play</u>.</small></button><button class="rule es" data-say="He, she, or a name. Add S! She cooks. He plays. Pam reads."><b>He · She · Pam · Ben</b>add <u>s</u> to the verb<small>She <u>cooks</u>. Pam <u>plays</u>.</small></button>`,
   learnCards(box){const SEQ=['I','You','She','He','Pam','Ben','We','They'].map(subjByName);
-    box.innerHTML=VERBS.map((v,i)=>`<div class="lcard" tabindex="0" role="button" data-i="${i}"><div class="tag"></div><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap for the next friend</div></div>`).join('');
-    $$('#tCards .lcard').forEach(c=>{const v=VERBS[+c.dataset.i];let n=0;
+    box.innerHTML=learnOf('present').map((v,i)=>`<div class="lcard" tabindex="0" role="button" data-i="${i}"><div class="tag"></div><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap for the next friend</div></div>`).join('');
+    $$('#tCards .lcard').forEach(c=>{const v=learnOf('present')[+c.dataset.i];let n=0;
       const paint=()=>{const s=SEQ[n%SEQ.length];$('.scene',c).innerHTML=kscene(s,v);$('.label',c).innerHTML=`${s.s} ${verbHTML(s,v)} ${v.obj}.`;$('.tag',c).textContent='+'+(v.es?'es':'s');c.classList.toggle('many',!!s.third);c.classList.toggle('es',!!s.third);};
       paint();const act=()=>{n++;paint();SFX.pop();const s=SEQ[n%SEQ.length];say(sentenceOf(s,v))};
       c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}})},
@@ -1075,7 +1176,7 @@ TOPICS.present={id:'present',title:'I cook · She cooks',color:'#34c77b',max:()=
   quiz(n){return pickSV(n).map(({s,v})=>{const right=vForm(s,v);return{scene:kscene(s,v),q:`${s.s} ${blank} ${v.obj}.`,full:`${s.s} ${verbHTML(s,v)} ${v.obj}.`,options:shuffle([v.v,v.s]).map(l=>({label:l,cls:l===v.s?'es':'s'})),ans:right,say:sentenceOf(s,v)}})},
   sort:{title:'Add an s?',hint:'Does the verb need an s? 🤔',labels:[{t:'no s',sub:'I · you · we · they'},{t:'+ s',sub:'he · she · Pam · Ben'}],
     items(n){return pickSV(n).map(({s,v})=>({scene:kscene(s,v,false),text:s.s,b:s.third?1:0,mini:kmini(s,v),say:sentenceOf(s,v)}))}},
-  listen(n){return pickSV(n).map(({v})=>{const s=NAMED[Math.floor(Math.random()*4)],v2=shuffle(VERBS.filter(x=>x!==v))[0],s2=shuffle(NAMED.filter(x=>x!==s))[0];
+  listen(n){return pickSV(n).map(({v})=>{const s=NAMED[Math.floor(Math.random()*NAMED.length)],v2=shuffle(VERBS.filter(x=>x!==v))[0],s2=shuffle(NAMED.filter(x=>x!==s))[0];
     return{say:sentenceOf(s,v),opts:shuffle([{html:kscene(s,v),ok:1},{html:kscene(s,v2)},{html:kscene(s2,v)}])}})},
   build(n){return pickSV(n).map(({s,v})=>({scene:kscene(s,v),words:[s.s,vForm(s,v),...v.obj.split(' ')]}))},
   moves(){const acts=[{em:'🍳',text:'Pretend to <b>cook</b>.<br>Say: <b>I cook.</b>',say:'Pretend to cook. Say: I cook.'},
@@ -1092,7 +1193,7 @@ const sentIs=(w,pos)=>pos?`This is ${nameOf(w)}.`:`This is not ${nameOf(w)}.`;
 TOPICS.isnot={id:'isnot',title:'This is · This is not',color:'#9b6bff',max:()=>N()*4+1,
   intro:'Tap a card. It <b>is</b> a cat, it is <b>not</b> a ball!',speakIntro:'This is a cat. This is not a ball.',mascotSay:'This is a cat. This is not a ball!',
   rules:`<button class="rule s" data-say="This is a cat. Yes! It is a cat."><b>✅ This is a…</b>Yes, it is!<small>This <u>is</u> a cat.</small></button><button class="rule es" data-say="This is not a ball. No! It is not a ball."><b>❌ This is not a…</b>No, it is not!<small>This <u>is not</u> a ball.</small></button>`,
-  learnCards(box){const ws=LESSON.learnWords.map(a=>LESSON.words.find(w=>w.one===a));
+  learnCards(box){const ws=learnOf(T.id);
     box.innerHTML=ws.map(w=>`<div class="lcard" tabindex="0" role="button" data-a="${w.art}"><div class="scene"></div><div class="label" style="font-size:28px"></div><div class="hint">👆 tap me</div></div>`).join('');
     $$('#tCards .lcard').forEach(c=>{const w=wByArt(c.dataset.a);let neg=false,o=null;
       const paint=()=>{$('.scene',c).innerHTML=neg?`<div class="group" style="--sz:72px"><span class="obj" style="--i:0">${ART[w.art]()}</span></div>${crossed(group(o.art,1))}`:group(w.art,1);
@@ -1122,9 +1223,9 @@ function tLearn(){
   TS().innerHTML=`<div class="panel"><div class="title-row"><span class="badge" style="background:${T.color}">Grammar</span><h2>${T.title}</h2><button class="speak" id="tSpk" aria-label="Read aloud">🔊</button></div>
    <div class="guide"><button class="mascot" id="tMascot" aria-label="Ollie"></button><div class="bubble">${T.intro}</div></div>
    <div class="rules">${T.rules}</div><div class="cards" id="tCards"></div>
-   <div class="center"><button class="bigbtn" data-go="1">Let's Practice! 🎮</button></div></div>`;
+   <div class="center btnrow"><button class="bigbtn alt small" id="tRoll">🔀 New words</button><button class="bigbtn" data-go="1">Let's Practice! 🎮</button></div></div>`;
   const m=$('#tMascot');m.innerHTML=ART.owl();m.onclick=()=>{hop(m);SFX.pop();say(T.mascotSay)};$('#tSpk').onclick=()=>{SFX.tap();say(T.speakIntro)};
-  T.learnCards($('#tCards'))}
+  T.learnCards($('#tCards'));$('#tRoll').onclick=()=>{rollLearn(T.id);T.learnCards($('#tCards'));SFX.pop()}}
 
 /* Pick */
 let tq={items:[],i:0,missed:false,done:false};
@@ -1238,7 +1339,7 @@ function showHome(){clearTimer();T=null;curSteps=STEPS;
   $('#grammarHome').innerHTML=`<div class="panel" style="margin-top:20px"><div class="title-row"><span class="badge">Grammar</span><h2>Choose a topic</h2><button class="speak" data-say="Choose a topic! Tap a big card to start.">🔊</button></div>
     <div class="topics">${HOME.map((t,i)=>`<button class="topic" style="--tc:${t.color}" data-id="${t.id}"><span class="no">${i+1}</span><div class="pv">${t.prev()}</div><h3>${t.title}</h3><div class="ex">${t.ex}</div></button>`).join('')}</div></div>`;
   $$('#grammarHome .topic').forEach(b=>b.onclick=()=>{SFX.pop();enterTopic(b.dataset.id)});scrollTo({top:0,behavior:'smooth'})}
-function enterTopic(id){clearTimer();resetGame();
+function enterTopic(id){clearTimer();resetGame();rollLearn(id);
   if(id==='plural'){T=null;curSteps=STEPS;buildSteps(STEPS);buildLearn()}else{T=TOPICS[id];curSteps=TSTEPS;buildSteps(TSTEPS)}
   go(0);const t=HOME.find(h=>h.id===id);setTimeout(()=>say(t.title.replace(/[·…]/g,' ')),400)}
 
@@ -1249,7 +1350,7 @@ function init(){
   $('#logo').innerHTML=ART.owl();$('#logo').firstChild.setAttribute('style','width:50px;height:50px');$('#starIcon').innerHTML=ART.starIcon();
   [['mascotLearn','Hi! I am Ollie the owl. Tap the cards to see many!'],['mascotReward','Well done! You are so wise!']].forEach(([id,t])=>{const m=$('#'+id);m.innerHTML=ART.owl();m.onclick=()=>{hop(m);SFX.pop();say(t)}});
   $('#muteBtn').onclick=()=>setMuted(!state.muted);
-  setBig(!!settings.big);curSteps=STEPS;buildLearn();renderTeams();showHome();
+  $('#learnRoll').onclick=()=>{rollLearn('plural');buildLearn();SFX.pop()};setBig(false);curSteps=STEPS;buildLearn();renderTeams();showHome();
   document.body.addEventListener('pointerdown',()=>{try{ac()}catch(e){}},{once:true});
   addEventListener('afterprint',()=>{$('#printArea').innerHTML=''});
 }
